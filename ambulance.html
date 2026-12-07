@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旧厂街健康医疗厅 - 医生职业申请</title>
+<meta name="description" content="旧厂街健康医疗厅官方网站，介绍医疗部与应急部职责，并开放医护招募申请。">
+    <!-- 添加网页图标 -->
+    <link rel="icon" href="img/ylb.png" type="image/png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        :root {
+            /* 现代医疗蓝主色调 */
+            --primary: #165DFF;
+            --primary-light: #4080FF;
+            --primary-dark: #0E42C7;
+            --secondary: #36CFC9;
+            --light: #ffffff;
+            --light-trans: rgba(255, 255, 255, 0.9);
+            --dark: #1D2129;
+            --gray: #86909C;
+            --light-gray: #F2F3F5;
+            --blur-amount: 8px;
+            --shadow: 0 8px 24px rgba(149, 157, 165, 0.1);
+        }
+        
+        body {
+            background: linear-gradient(135deg, #E8F4FF 0%, #D1E9FF 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--dark);
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .background-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(1000px 700px at 20% -10%, rgba(255, 71, 87, .18), transparent 62%),
+                        radial-gradient(900px 700px at 85% 8%, rgba(55, 66, 250, .16), transparent 60%),
+                        linear-gradient(160deg, #070b0e, #0c1317 60%, #060a0c);
+            filter: blur(var(--blur-amount));
+            z-index: -1;
+            transition: filter 0.5s ease;
+            opacity: 0.25;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* 头部样式 - 现代升级 */
+        header {
+            background: var(--light-trans);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 24px 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            border-left: 8px solid var(--primary);
+        }
+        
+        /* 圆形GIF Logo样式 - 核心修改 */
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .logo-link {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            /* 光效动画 */
+            box-shadow: 0 0 15px rgba(22, 93, 255, 0.4), 0 0 30px rgba(22, 93, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .logo-link:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(22, 93, 255, 0.6), 0 0 40px rgba(22, 93, 255, 0.3);
+        }
+        
+        /* 光效呼吸动画 */
+        .logo-link::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(22, 93, 255, 0.5);
+            animation: pulse 2s infinite ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        
+        .logo-gif {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .logo-text h1 {
+            font-size: 30px;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        
+        .logo-text p {
+            font-size: 15px;
+            color: var(--gray);
+            font-weight: 500;
+            margin-top: 4px;
+        }
+        
+        /* 导航样式升级 */
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 18px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        nav a:hover {
+            color: var(--primary);
+            background: rgba(22, 93, 255, 0.05);
+        }
+        
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 50%;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 3px;
+        }
+        
+        nav a:hover::after {
+            width: 70%;
+        }
+        
+        nav a.active {
+            color: var(--primary);
+            background: rgba(22, 93, 255, 0.1);
+        }
+        
+        nav a.active::after {
+            width: 70%;
+        }
+        
+        /* 内容区域样式升级 */
+        .content {
+            background: var(--light-trans);
+            backdrop-filter: blur(12px);
+            border-radius: 20px;
+            padding: 48px;
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            border-top: 6px solid var(--primary);
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 首页样式升级 */
+        .home-content {
+            text-align: center;
+            padding: 40px 0;
+        }
+        
+        .home-content h2 {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 24px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+        
+        .home-content p {
+            font-size: 20px;
+            color: var(--dark);
+            max-width: 800px;
+            margin: 0 auto 48px;
+            line-height: 1.7;
+            color: var(--gray);
+        }
+        
+        .hero-image {
+            width: 100%;
+            max-width: 800px;
+            height: 380px;
+            background: linear-gradient(rgba(22, 93, 255, 0.7), rgba(22, 93, 255, 0.3)), url('https://images.unsplash.com/photo-1586773860418-d37222d8fce3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1473&q=80') center/cover;
+            border-radius: 20px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--light);
+            font-size: 36px;
+            font-weight: 700;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 12px 24px rgba(22, 93, 255, 0.15);
+            transition: transform 0.3s ease;
+        }
+        
+        .hero-image:hover {
+            transform: scale(1.02);
+        }
+        
+        /* 关于我们样式升级 */
+        .about-section {
+            padding: 40px 0;
+        }
+        
+        .about-section h2 {
+            text-align: center;
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 48px;
+            font-weight: 700;
+        }
+        
+        .about-content {
+            display: flex;
+            gap: 48px;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+        
+        .about-text {
+            flex: 1;
+        }
+        
+        .about-text h3 {
+            font-size: 32px;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+        
+        .about-text p {
+            font-size: 18px;
+            line-height: 1.8;
+            color: var(--dark);
+            margin-bottom: 24px;
+            color: var(--gray);
+        }
+        
+        .about-image {
+            flex: 1;
+            height: 350px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            min-height: 350px;
+        }
+        
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+            object-fit: contain;
+        }
+        
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* 功能卡片升级 */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+            margin-top: 60px;
+        }
+        
+        .feature-card {
+            background: var(--light);
+            backdrop-filter: blur(8px);
+            border-radius: 16px;
+            padding: 40px 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid rgba(22, 93, 255, 0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 16px 32px rgba(22, 93, 255, 0.15);
+            border-color: var(--primary-light);
+        }
+        
+        .feature-card i {
+            font-size: 56px;
+            color: var(--primary);
+            margin-bottom: 24px;
+            background: rgba(22, 93, 255, 0.08);
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        
+        .feature-card h3 {
+            font-size: 24px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .feature-card p {
+            font-size: 16px;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        /* 办理入职样式升级 */
+        .join-section {
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .join-section h2 {
+            font-size: 40px;
+            color: var(--primary);
+            margin-bottom: 48px;
+            font-weight: 700;
+        }
+        
+        .join-section p {
+            font-size: 20px;
+            color: var(--gray);
+            max-width: 800px;
+            margin: 0 auto 48px;
+            line-height: 1.7;
+        }
+        
+        .departments {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+        
+        .depart-card {
+            background: var(--light);
+            backdrop-filter: blur(8px);
+            width: 320px;
+            padding: 40px 24px;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(22, 93, 255, 0.1);
+        }
+        
+        .depart-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+        
+        .depart-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 16px 32px rgba(22, 93, 255, 0.15);
+            border-color: var(--primary-light);
+        }
+        
+        .depart-card i {
+            font-size: 64px;
+            color: var(--primary);
+            margin-bottom: 24px;
+        }
+        
+        .depart-card h3 {
+            font-size: 30px;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .depart-card p {
+            font-size: 16px;
+            color: var(--gray);
+            margin-bottom: 32px;
+            line-height: 1.7;
+        }
+        
+        /* 按钮样式升级 */
+        .btn {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--primary-light));
+            color: var(--light);
+            padding: 14px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 8px 16px rgba(22, 93, 255, 0.2);
+        }
+        
+        .btn:hover {
+            background: linear-gradient(90deg, var(--primary-dark), var(--primary));
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(22, 93, 255, 0.3);
+        }
+        
+        .btn:active {
+            transform: translateY(1px);
+        }
+        
+        /* 版权信息样式 */
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            color: var(--gray);
+            border-top: 1px solid rgba(22, 93, 255, 0.1);
+            margin-top: 40px;
+            font-size: 15px;
+        }
+        
+        .copyright a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .copyright a:hover {
+            color: var(--primary-light);
+            text-decoration: underline;
+        }
+        
+        /* 页脚样式 */
+        footer {
+            text-align: center;
+            margin-top: 48px;
+            padding: 24px;
+            color: var(--gray);
+            font-size: 16px;
+        }
+        
+        /* 响应式设计优化 */
+        @media (max-width: 900px) {
+            .about-content {
+                flex-direction: column;
+                gap: 32px;
+            }
+            
+            .departments {
+                flex-direction: column;
+                align-items: center;
+                gap: 32px;
+            }
+            
+            nav ul {
+                gap: 16px;
+            }
+            
+            nav a {
+                font-size: 16px;
+                padding: 8px 16px;
+            }
+            
+            .home-content h2 {
+                font-size: 36px;
+            }
+            
+            .home-content p {
+                font-size: 18px;
+            }
+            
+            .hero-image {
+                height: 300px;
+                font-size: 30px;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 24px;
+                padding: 24px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .content {
+                padding: 32px 20px;
+            }
+            
+            .about-section h2, .join-section h2 {
+                font-size: 32px;
+            }
+            
+            .about-text h3 {
+                font-size: 28px;
+            }
+            
+            .feature-card {
+                padding: 32px 16px;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <div class="background-layer"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <!-- 圆形GIF Logo - 点击跳转index.html -->
+                <a href="./index.html" class="logo-link">
+                    <!-- 替换这里的src为你的GIF Logo地址 -->
+                    <img src="./logo2.gif" alt="旧厂街医疗厅Logo" class="logo-gif">
+                </a>
+                <div class="logo-text">
+                    <h1>旧厂街健康医疗厅</h1>
+                    <p>FiveM 医疗职业申请平台</p>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">首页</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">关于我们</a></li>
+                    <li><a href="#" class="nav-link" data-page="join">办理入职</a></li>
+                </ul>
+            </nav>
+        </header>
+        
+        <main class="content">
+            <div id="home" class="page active">
+                <div class="home-content">
+                    <h2>加入旧厂街医疗团队</h2>
+                    <p>在FiveM的虚拟世界中，成为旧厂街健康医疗厅的一员，体验救死扶伤的使命与荣耀。我们提供最真实的医疗模拟体验，期待您的加入！</p>
+                    <div class="hero-image">
+                        守护生命，服务社区
+                    </div>
+                    <a href="#" class="btn nav-link" data-page="join" style="margin-top: 48px;">立即申请入职</a>
+                </div>
+            </div>
+            
+            <div id="about" class="page">
+                <div class="about-section">
+                    <h2>关于我们</h2>
+                    <div class="about-content">
+                        <div class="about-text">
+                            <h3>旧厂街健康医疗厅</h3>
+                            <p>在FiveM私服"旧厂街"中，健康医疗厅是城市重要的公共服务机构之一。我们由专业的医疗团队组成，致力于为旧厂街居民提供最及时、最高效的医疗服务。</p>
+                            <p>作为医疗工作者，您将承担起救死扶伤的神圣职责。无论是日常的医疗救助，还是重大事故的应急响应，医疗团队始终站在第一线，守护着每一位市民的生命健康。</p>
+                            <p>我们拥有先进的医疗设备、专业的培训体系和充满使命感的团队氛围。加入我们，您将体验到最真实的医疗角色扮演，与其他玩家共同构建一个生机勃勃的虚拟社区。</p>
+                        </div>
+                        <div class="about-image">
+                            <img src="img/ylb.png" alt="医疗团队">
+                        </div>
+                    </div>
+                    
+                    <div class="features">
+                        <div class="feature-card">
+                            <i class="fas fa-ambulance"></i>
+                            <h3>紧急救援</h3>
+                            <p>响应城市中的各类紧急医疗事件，第一时间抵达现场进行专业救治，挽救生命于危难之中。</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-user-md"></i>
+                            <h3>专业医疗</h3>
+                            <p>在医院内提供专业诊断和治疗服务，使用先进的医疗设备为市民解决健康问题。</p>
+                        </div>
+                        <div class="feature-card">
+                            <i class="fas fa-heart"></i>
+                            <h3>社区服务</h3>
+                            <p>定期开展社区健康活动，普及医疗知识，提高市民健康意识，构建健康社区。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="join" class="page">
+                <div class="join-section">
+                    <h2>办理入职</h2>
+                    <p>选择您希望加入的部门，开启您在旧厂街的医疗职业生涯。我们提供完善的培训体系和晋升机制，期待您的加入！</p>
+                    
+                    <div class="departments">
+                        <div class="depart-card">
+                            <i class="fas fa-stethoscope"></i>
+                            <h3>医疗部</h3>
+                            <p>负责医院日常运营，提供诊断、治疗和护理服务。需要具备专业的医疗知识和良好的沟通能力。</p>
+                            <button class="btn join-btn" data-dept="medical">加入医疗部</button>
+                        </div>
+                        <div class="depart-card">
+                            <i class="fas fa-syringe"></i>
+                            <h3>应急部</h3>
+                            <p>负责紧急医疗响应，处理事故现场救援和院前急救。需要快速反应能力和应急处置技能。</p>
+                            <button class="btn join-btn" data-dept="emergency">加入应急部</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        
+        <div class="copyright">
+            <p>版权所有 | &copy; <span id="current-year"></span> Old-Town旧厂街运营团队</p>
+            <p>本站由 <a href="https://qm.qq.com/q/mVQ9eh0jGU" target="_blank">梦回游戏社区</a> 提供技术服务</p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                document.querySelectorAll('.nav-link').forEach(el => {
+                    el.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                const targetPage = this.getAttribute('data-page');
+                document.querySelectorAll('.page').forEach(page => {
+                    page.classList.remove('active');
+                });
+                document.getElementById(targetPage).classList.add('active');
+            });
+        });
+        
+        document.querySelectorAll('.join-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                const dept = this.getAttribute('data-dept');
+                let deptName, deptLink;
+                
+                if (dept === 'medical') {
+                    deptName = '医疗部';
+                    deptLink = 'https://www.wjx.top/vm/YrMJtjZ.aspx# ';
+                } else {
+                    deptName = '应急部';
+                    deptLink = 'https://www.wjx.top/vm/PicFM8V.aspx# ';
+                }
+                
+                this.classList.add('clicked');
+                setTimeout(() => {
+                    this.classList.remove('clicked');
+                }, 300);
+                
+                alert(`您已选择加入${deptName}！即将跳转到申请页面...`);
+                
+                setTimeout(() => {
+                    window.location.href = deptLink;
+                }, 1500);
+            });
+        });
+    </script>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

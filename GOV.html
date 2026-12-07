@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旧厂街市政厅</title>
+<meta name="description" content="旧厂街市政厅：一号文件、交通规则、执法规则、医疗规则、商业规则与服务器规则全文公示，提供资源包下载。">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="cityhall.png" type="image/png">
+    <style>
+        /* 基础重置与全局变量 */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        :root {
+            /* 现代配色体系 */
+            --primary: #161a23;
+            --secondary: #5b5fff;
+            --secondary-light: #7a7dff;
+            --accent: #ff4d94;
+            --light: #f9faff;
+            --gray-100: #e2e8f0;
+            --gray-300: #94a3b8;
+            --gray-700: #334155;
+            --success: #14b8a6;
+            /* 布局与动画变量 */
+            --container-width: 1320px;
+            --section-padding: clamp(4rem, 8vw, 8rem);
+            --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.16);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-full: 50%;
+        }
+        
+        body {
+            background-color: var(--primary);
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(91, 95, 255, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255, 77, 148, 0.05) 0%, transparent 40%);
+            background-attachment: fixed;
+            color: var(--light);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* 通用容器 */
+        .container {
+            width: 100%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* 通用板块标题 */
+        .section-heading {
+            text-align: center;
+            margin-bottom: clamp(2rem, 4vw, 3.5rem);
+        }
+        .section-heading h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(120deg, var(--light), var(--gray-300));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .section-heading p {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: var(--gray-300);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* 头部导航 - 重新设计排版 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 999;
+            background: rgba(22, 26, 35, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: var(--transition);
+        }
+        header.scrolled {
+            background: rgba(22, 26, 35, 0.95);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        /* Logo区域 - 保留强化光效 */
+        .logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        .logo-link {
+            display: inline-block;
+            width: 56px;
+            height: 56px;
+            border-radius: var(--radius-full);
+            overflow: hidden;
+            position: relative;
+            border: 2px solid rgba(91, 95, 255, 0.3);
+            background: rgba(22, 26, 35, 0.9);
+        }
+        .logo-link::after {
+            content: '';
+            position: absolute;
+            top: -4px;
+            left: -4px;
+            right: -4px;
+            bottom: -4px;
+            border-radius: var(--radius-full);
+            box-shadow: 
+                0 0 12px var(--secondary-light),
+                0 0 24px var(--secondary-light),
+                0 0 36px var(--secondary),
+                0 0 48px rgba(91, 95, 255, 0.4);
+            animation: glow 2s ease-in-out infinite alternate;
+            z-index: -1;
+        }
+        .logo-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: var(--radius-full);
+            box-shadow: 0 0 8px rgba(255, 255, 255, 0.5) inset;
+            z-index: 1;
+            pointer-events: none;
+        }
+        .logo-gif {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(120deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 
+                    0 0 12px var(--secondary-light),
+                    0 0 24px var(--secondary-light),
+                    0 0 36px var(--secondary),
+                    0 0 48px rgba(91, 95, 255, 0.4);
+            }
+            to {
+                box-shadow: 
+                    0 0 18px var(--secondary),
+                    0 0 30px var(--secondary),
+                    0 0 48px var(--secondary-light),
+                    0 0 60px rgba(91, 95, 255, 0.6);
+            }
+        }
+
+        /* 导航菜单 - 重新排版 */
+        .main-nav {
+            display: flex;
+            align-items: center;
+        }
+        .nav-list {
+            display: flex;
+            list-style: none;
+            gap: clamp(1rem, 2vw, 2rem);
+        }
+        .nav-link {
+            color: var(--gray-300);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            position: relative;
+            transition: var(--transition);
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--light);
+            background: rgba(91, 95, 255, 0.1);
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            border-radius: 2px;
+            transform: translateX(-50%);
+            transition: var(--transition);
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 60%;
+        }
+
+        /* 移动端汉堡菜单 */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--light);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* 英雄区 - 完全重新排版 */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 0 var(--section-padding);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?q=80&w=1964') no-repeat center center;
+            background-size: cover;
+            opacity: 0.08;
+            z-index: -1;
+        }
+        .hero-inner {
+            text-align: center;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 2rem;
+            position: relative;
+        }
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(120deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-desc {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            color: var(--gray-300);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        /* 通用按钮样式 */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.9rem 2.2rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--secondary);
+            color: var(--light);
+            box-shadow: 0 8px 20px rgba(91, 95, 255, 0.25);
+        }
+        .btn-primary:hover {
+            background: var(--secondary-light);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(91, 95, 255, 0.35);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--secondary);
+            border: 2px solid var(--secondary);
+        }
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: var(--light);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(91, 95, 255, 0.25);
+        }
+
+        /* 关于我们 - 重新排版 */
+        .about {
+            padding: var(--section-padding) 0;
+        }
+        .about-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-md);
+            padding: clamp(2rem, 4vw, 3rem);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+        .about-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(91, 95, 255, 0.15);
+        }
+        .about-text {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: var(--gray-100);
+            margin-bottom: 1.5rem;
+        }
+        .about-text:last-child {
+            margin-bottom: 0;
+        }
+
+        /* 服务器规则 - 重新排版为网格卡片 */
+        .rules {
+            padding: var(--section-padding) 0;
+        }
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: clamp(1.5rem, 3vw, 2rem);
+        }
+        .rule-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-md);
+            padding: clamp(1.8rem, 3vw, 2.5rem);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+        .rule-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+        .rule-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(91, 95, 255, 0.15);
+        }
+        .rule-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(120deg, var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .rule-card h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--light);
+        }
+        .rule-card p {
+            color: var(--gray-300);
+            margin-bottom: 1.8rem;
+            font-size: 0.95rem;
+        }
+        .rule-card .btn {
+            width: 100%;
+            padding: 0.7rem 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        /* 文件下载 - 重新排版为卡片式 */
+        .files {
+            padding: var(--section-padding) 0;
+        }
+        .files-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: clamp(1.5rem, 3vw, 2rem);
+        }
+        .file-card {
+            background: rgba(30, 41, 59, 0.4);
+            backdrop-filter: blur(12px);
+            border-radius: var(--radius-md);
+            padding: clamp(1.8rem, 3vw, 2.5rem);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .file-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+            border-color: rgba(91, 95, 255, 0.15);
+        }
+        .file-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+        .file-icon {
+            font-size: 2.2rem;
+            background: linear-gradient(120deg, var(--accent), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .file-info h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--light);
+            margin-bottom: 0.3rem;
+        }
+        .file-info p {
+            color: var(--gray-300);
+            font-size: 0.95rem;
+        }
+        .file-card .download-btn {
+            margin-top: auto;
+            background: var(--success);
+            color: var(--light);
+            box-shadow: 0 6px 16px rgba(20, 184, 166, 0.2);
+        }
+        .file-card .download-btn:hover {
+            background: #0f9488;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(20, 184, 166, 0.3);
+        }
+
+        /* 页脚 - 重新排版 */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: clamp(3rem, 6vw, 5rem) 0 2rem;
+            margin-top: var(--section-padding);
+        }
+        .footer-inner {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        .footer-col h4 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--light);
+            position: relative;
+            padding-bottom: 0.8rem;
+        }
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--secondary);
+        }
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .footer-link {
+            color: var(--gray-300);
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .footer-link:hover {
+            color: var(--secondary);
+            transform: translateX(5px);
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: var(--radius-full);
+            color: var(--light);
+            font-size: 1.2rem;
+            transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .social-link:hover {
+            background: var(--secondary);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 16px rgba(91, 95, 255, 0.2);
+        }
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--gray-300);
+            font-size: 0.95rem;
+        }
+        .copyright a {
+            color: var(--secondary-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        .copyright a:hover {
+            color: var(--accent);
+            text-decoration: underline;
+        }
+
+        /* ========== 全新PDF预览模块样式 ========== */
+        /* PDF模态框基础样式 */
+        .pdf-viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.4s ease-out;
+            padding: 20px;
+            backdrop-filter: blur(8px);
+        }
+
+        /* PDF显示动画 */
+        .pdf-viewer.show {
+            display: flex;
+        }
+
+        /* PDF iframe容器 - 解决多页显示问题 */
+        .pdf-viewer-inner {
+            width: 95%;
+            height: 90%;
+            border-radius: 12px;
+            box-shadow: 0 0 40px rgba(91, 95, 255, 0.2);
+            overflow: hidden;
+            background: #ffffff;
+            transform: scale(0.95);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .pdf-viewer.show .pdf-viewer-inner {
+            transform: scale(1);
+        }
+
+        /* PDF iframe样式 - 适配多页 */
+        #pdf-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+        }
+
+        /* 关闭按钮样式 - 匹配页面风格 */
+        .pdf-close-btn {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            font-size: 22px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(255, 77, 148, 0.3);
+            z-index: 10;
+        }
+
+        .pdf-close-btn:hover {
+            transform: rotate(180deg) scale(1.1);
+            background: #ff3385;
+            box-shadow: 0 6px 16px rgba(255, 77, 148, 0.4);
+        }
+
+        /* 动画定义 */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 响应式设计 - 重新适配排版 */
+        @media (max-width: 992px) {
+            .nav-list {
+                gap: 1rem;
+            }
+            .rules-grid {
+                grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* 移动端导航折叠 */
+            .menu-toggle {
+                display: block;
+            }
+            .main-nav {
+                position: fixed;
+                top: 80px;
+                right: 0;
+                width: 100%;
+                height: 0;
+                background: rgba(22, 26, 35, 0.98);
+                backdrop-filter: blur(20px);
+                overflow: hidden;
+                transition: var(--transition);
+                flex-direction: column;
+                justify-content: center;
+            }
+            .main-nav.open {
+                height: calc(100vh - 80px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            }
+            .nav-list {
+                flex-direction: column;
+                align-items: center;
+                gap: 2rem;
+                padding: 2rem 0;
+            }
+            .nav-link {
+                font-size: 1.2rem;
+                padding: 0.8rem 2rem;
+            }
+
+            /* 移动端板块适配 */
+            .hero-title {
+                font-size: clamp(2rem, 6vw, 3.5rem);
+            }
+            .files-grid {
+                grid-template-columns: 1fr;
+            }
+            .footer-inner {
+                gap: 2rem;
+            }
+            
+            /* 移动端PDF适配 */
+            .pdf-viewer {
+                padding: 10px;
+            }
+            .pdf-viewer-inner {
+                width: 100%;
+                height: 85%;
+            }
+            .pdf-close-btn {
+                width: 40px;
+                height: 40px;
+                top: 20px;
+                right: 20px;
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .logo-text {
+                font-size: 1.2rem;
+            }
+            .logo-link {
+                width: 48px;
+                height: 48px;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            /* PDF小屏适配 */
+            .pdf-viewer-inner {
+                height: 80%;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <!-- 头部导航 - 重新排版结构 -->
+    <header id="header">
+        <div class="container header-inner">
+            <!-- Logo区域 -->
+            <div class="logo-wrapper">
+                <a href="./index.html" class="logo-link">
+                    <img src="logo2.gif" alt="旧厂街市政厅Logo" class="logo-gif">
+                </a>
+                <span class="logo-text">旧厂街市政厅</span>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <!-- 导航菜单 -->
+            <nav class="main-nav" id="mainNav">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link active">首页</a></li>
+                    <li><a href="#about" class="nav-link">关于我们</a></li>
+                    <li><a href="#rules" class="nav-link">服务器规则</a></li>
+                    <li><a href="#files" class="nav-link">文件下载</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- 英雄区 - 重新排版 -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <h1 class="hero-title">旧厂街市政厅</h1>
+                <p class="hero-desc">
+                    欢迎来到FiveM角色扮演服务器 - 旧厂街的官方市政网站。在这里您可以了解服务器规则、下载必要文件，并参与我们的社区活动。我们致力于为玩家提供最真实的角色扮演体验。
+                </p>
+                <div class="hero-buttons">
+                    <a href="#rules" class="btn btn-primary">
+                        <i class="fas fa-gavel"></i> 查看服务器规则
+                    </a>
+                    <a href="#files" class="btn btn-outline">
+                        <i class="fas fa-download"></i> 下载必要文件
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 关于我们 - 重新排版 -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-heading">
+                <h2>关于我们</h2>
+                <p>了解旧厂街市政厅的使命和愿景</p>
+            </div>
+            <div class="about-card">
+                <p class="about-text">
+                    旧厂街市政厅是FiveM角色扮演服务器"旧厂街"的官方管理机构。我们建立了一个基于现实生活的虚拟城市，让玩家可以体验各种职业和生活角色。从警察、医生到商人和普通市民，每个人都可以在这里找到自己的位置。
+                </p>
+                <p class="about-text">
+                    我们的服务器采用严格的角色扮演规则，确保所有玩家都能沉浸在一个真实、公平且有趣的游戏环境中。市政厅负责制定规则、管理社区事务、组织活动以及处理玩家之间的纠纷。
+                </p>
+                <p class="about-text">
+                    旧厂街的背景设定在一个虚构的中国城市，融合了现代都市与传统文化元素。我们的开发团队不断更新游戏内容，添加新功能和场景，以提供丰富多样的游戏体验。
+                </p>
+                <p class="about-text">
+                    无论您是角色扮演的新手还是老玩家，旧厂街都欢迎您的加入。我们相信，通过共同努力，我们可以创造一个充满活力、尊重和乐趣的虚拟社区。
+                </p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 服务器规则 - 重新排版为网格卡片 -->
+    <section id="rules" class="rules">
+        <div class="container">
+            <div class="section-heading">
+                <h2>服务器规则</h2>
+                <p>请仔细阅读并遵守我们的服务器规则</p>
+            </div>
+            <div class="rules-grid">
+                <div class="rule-card">
+                    <i class="fas fa-gavel rule-icon"></i>
+                    <h3>一号文件</h3>
+                    <p>公职竞选、企业政策以及民生扶持</p>
+                    <button class="btn btn-primary pdf-btn" data-pdf="rules/basic_rules.pdf" data-title="一号文件">查看PDF</button>
+                </div>
+                <div class="rule-card">
+                    <i class="fas fa-car rule-icon"></i>
+                    <h3>交通规则</h3>
+                    <p>驾驶行为和车辆使用规范</p>
+                    <button class="btn btn-primary pdf-btn" data-pdf="rules/traffic_rules.pdf" data-title="交通规则">查看PDF</button>
+                </div>
+                <div class="rule-card">
+                    <i class="fas fa-shield-alt rule-icon"></i>
+                    <h3>执法规则</h3>
+                    <p>警察执法流程和权力范围</p>
+                    <button class="btn btn-primary pdf-btn" data-pdf="rules/police_rules.pdf" data-title="执法规则">查看PDF</button>
+                </div>
+                <div class="rule-card">
+                    <i class="fas fa-briefcase-medical rule-icon"></i>
+                    <h3>医疗规则</h3>
+                    <p>医疗急救流程和医院规章</p>
+                    <button class="btn btn-primary pdf-btn" data-pdf="rules/medical_rules.pdf" data-title="医疗规则">查看PDF</button>
+                </div>
+                <div class="rule-card">
+                    <i class="fas fa-store rule-icon"></i>
+                    <h3>商业规则</h3>
+                    <p>开店经营和商业活动规范</p>
+                    <button class="btn btn-primary pdf-btn" data-pdf="rules/business_rules.pdf" data-title="商业规则">查看PDF</button>
+                </div>
+                <div class="rule-card">
+                    <i class="fas fa-house rule-icon"></i>
+                    <h3>房产规则</h3>
+                    <p>房屋买卖、租赁与装修管理规定</p>
+                    <button class="btn btn-primary pdf-btn" data-pdf="rules/property_rules.pdf" data-title="房产规则">查看PDF</button>
+                </div>
+                <div class="rule-card">
+                    <i class="fas fa-book rule-icon"></i>
+                    <h3>服务器规则</h3>
+                    <p>服务器封禁以及罚款相关事项</p>
+                    <button class="btn btn-primary pdf-btn" data-pdf="rules/server_rule.pdf" data-title="服务器规则">查看PDF</button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 文件下载 - 重新排版为卡片式 -->
+    <section id="files" class="files">
+        <div class="container">
+            <div class="section-heading">
+                <h2>文件下载</h2>
+                <p>下载必要的服务器文件和资源</p>
+            </div>
+            <div class="files-grid">
+                <div class="file-card">
+                    <div class="file-header">
+                        <i class="fas fa-file-archive file-icon"></i>
+                        <div class="file-info">
+                            <h3>必备资源包</h3>
+                            <p>加入服务器必须安装的资源文件</p>
+                        </div>
+                    </div>
+                    <a href="https://www.123865.com/s/01zSVv-zDZud" class="btn download-btn">
+                        <i class="fas fa-download"></i> 立即下载
+                    </a>
+                </div>
+                <div class="file-card">
+                    <div class="file-header">
+                        <i class="fas fa-download file-icon"></i>
+                        <div class="file-info">
+                            <h3>FiveM平台</h3>
+                            <p>进入服务器的必备平台，旧厂街是属于FiveM平台的服务器</p>
+                        </div>
+                    </div>
+                    <a href="https://fivem.net/" class="btn download-btn">
+                        <i class="fas fa-download"></i> 立即下载
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 页脚 - 重新排版 -->
+    <footer>
+        <div class="container">
+            <div class="footer-inner">
+                <div class="footer-col">
+                    <h4>快速导航</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero" class="footer-link"><i class="fas fa-home"></i> 首页</a></li>
+                        <li><a href="#about" class="footer-link"><i class="fas fa-info"></i> 关于我们</a></li>
+                        <li><a href="#rules" class="footer-link"><i class="fas fa-gavel"></i> 服务器规则</a></li>
+                        <li><a href="#files" class="footer-link"><i class="fas fa-download"></i> 文件下载</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>联系我们</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://space.bilibili.com/2058616427" class="footer-link"><i class="fab fa-bilibili"></i> Bilibili</a></li>
+                        <li><a href="https://v.douyin.com/qewzumiDaco/" class="footer-link"><i class="fab fa-tiktok"></i> 抖音</a></li>
+                        <li><a href="https://qm.qq.com/q/IobxA8JK4W" class="footer-link"><i class="fab fa-qq"></i> QQ群</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>相关链接</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://fivem.net/" class="footer-link"><i class="fas fa-external-link-alt"></i> FiveM官网</a></li>
+                        <li><a href="https://qm.qq.com/q/mVQ9eh0jGU" class="footer-link"><i class="fas fa-handshake"></i> 梦回游戏社区</a></li>
+                    </ul>
+                    <div class="social-links">
+                        <a href="https://space.bilibili.com/2058616427" class="social-link"><i class="fab fa-bilibili"></i></a>
+                        <a href="https://v.douyin.com/qewzumiDaco/" class="social-link"><i class="fab fa-tiktok"></i></a>
+                        <a href="https://qm.qq.com/q/IobxA8JK4W" class="social-link"><i class="fab fa-qq"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>版权所有 | &copy; <span id="current-year"></span> Old-Town旧厂街运营团队</p>
+                <p>本站由 <a href="https://qm.qq.com/q/mVQ9eh0jGU" target="_blank">梦回游戏社区</a> 提供技术服务</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 全新PDF预览模块 -->
+    <div class="pdf-viewer" id="pdf-viewer">
+        <button class="pdf-close-btn" id="pdfCloseBtn">
+            <i class="fas fa-times"></i>
+        </button>
+        <div class="pdf-viewer-inner">
+            <iframe id="pdf-iframe" src=""></iframe>
+        </div>
+    </div>
+    
+    <script>
+        // 自动更新年份
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+        
+        // 头部滚动效果
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+        
+        // 移动端菜单切换
+        const menuToggle = document.getElementById('menuToggle');
+        const mainNav = document.getElementById('mainNav');
+        menuToggle.addEventListener('click', () => {
+            mainNav.classList.toggle('open');
+            // 切换菜单图标
+            const icon = menuToggle.querySelector('i');
+            if (mainNav.classList.contains('open')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+        
+        // 导航链接点击关闭移动端菜单
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mainNav.classList.remove('open');
+                const icon = menuToggle.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+                
+                // 激活当前链接
+                navLinks.forEach(a => a.classList.remove('active'));
+                link.classList.add('active');
+            });
+        });
+        
+        // 滚动时高亮对应导航
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section');
+            let current = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (pageYOffset >= (sectionTop - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').substring(1) === current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // ========== 全新PDF预览逻辑 - 修复多页bug ==========
+        const pdfViewer = document.getElementById('pdf-viewer');
+        const pdfIframe = document.getElementById('pdf-iframe');
+        const pdfCloseBtn = document.getElementById('pdfCloseBtn');
+        const pdfButtons = document.querySelectorAll('.pdf-btn');
+
+        // 打开PDF - 适配多页显示
+        function openPdf(pdfUrl, title) {
+            // 设置PDF地址
+            pdfIframe.src = pdfUrl;
+            
+            // 显示PDF预览器并添加动画
+            pdfViewer.classList.add('show');
+            
+            // 禁止页面滚动
+            document.body.style.overflow = 'hidden';
+            
+            // 修改浏览器标题（增强体验）
+            document.title = `${title} - 旧厂街市政厅`;
+        }
+
+        // 关闭PDF
+        function closePdf() {
+            // 移除显示动画
+            pdfViewer.classList.remove('show');
+            
+            // 延迟清空iframe，保证动画流畅
+            setTimeout(() => {
+                pdfIframe.src = '';
+                // 恢复页面滚动
+                document.body.style.overflow = 'auto';
+                // 恢复原标题
+                document.title = '旧厂街市政厅';
+            }, 300);
+        }
+
+        // 绑定PDF按钮点击事件
+        pdfButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const pdfUrl = btn.getAttribute('data-pdf');
+                const pdfTitle = btn.getAttribute('data-title');
+                openPdf(pdfUrl, pdfTitle);
+            });
+        });
+
+        // 绑定关闭按钮事件
+        pdfCloseBtn.addEventListener('click', closePdf);
+
+        // 点击背景关闭PDF
+        pdfViewer.addEventListener('click', (e) => {
+            if (e.target === pdfViewer) {
+                closePdf();
+            }
+        });
+
+        // ESC键关闭PDF
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && pdfViewer.classList.contains('show')) {
+                closePdf();
+            }
+        });
+
+        // 监听iframe加载完成 - 修复多页PDF高度问题
+        pdfIframe.addEventListener('load', () => {
+            try {
+                // 自适应PDF高度（解决多页显示不全）
+                const iframeDoc = pdfIframe.contentDocument || pdfIframe.contentWindow.document;
+                const pdfHeight = iframeDoc.body.scrollHeight;
+                if (pdfHeight > 0) {
+                    pdfIframe.style.height = `${pdfHeight}px`;
+                }
+            } catch (e) {
+                // 跨域时使用默认高度，不影响显示
+                pdfIframe.style.height = '100%';
+            }
+        });
+    </script>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

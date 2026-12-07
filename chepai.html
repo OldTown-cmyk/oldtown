@@ -1,0 +1,952 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>中国车牌号生成器 | 行政区+城市选择</title>
+<meta name="description" content="旧厂街车牌生成器：按行政区与城市代号生成合规车牌，支持蓝牌与新能源车牌。">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            color: #747d8c;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 30px;
+        }
+        
+        .copyright a {
+            color: #4da6ff; /* 浅蓝色 */
+            text-decoration: none; /* 去掉下划线 */
+            transition: color 0.3s ease;
+        }
+        
+        .copyright a:hover {
+            color: #80b3ff; /* 鼠标悬停时颜色变亮 */
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+        }
+
+        :root {
+            --primary: #4361ee;
+            --primary-dark: #3a56d4;
+            --secondary: #ff6b6b;
+            --success: #06d6a0;
+            --electric: #4cc9f0;
+            --hybrid: #f72585;
+            --dark: #2b2d42;
+            --light: #f8f9fa;
+            --gray: #8d99ae;
+            --border-radius: 20px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0f7fa 0%, #f5f7fa 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--dark);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 950px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            animation: fadeIn 0.8s ease-out;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+            padding: 35px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+        }
+
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 12px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .header-icon {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 2.5rem;
+            opacity: 0.3;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--primary);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 25px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-title i {
+            background: rgba(67, 97, 238, 0.1);
+            width: 45px;
+            height: 45px;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--primary);
+        }
+
+        .selection-container {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .selection-group {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .selection-group h3 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            color: var(--dark);
+            padding-left: 8px;
+            border-left: 3px solid var(--primary);
+        }
+
+        .regions-grid, .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+            gap: 18px;
+            margin-top: 10px;
+        }
+
+        .region-item, .city-item {
+            background: var(--light);
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 15px 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 700;
+            font-size: 1.2rem;
+            user-select: none;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .region-item::after, .city-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), transparent);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .region-item:hover, .city-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.2);
+        }
+
+        .region-item:hover::after, .city-item:hover::after {
+            opacity: 0.1;
+        }
+
+        .region-item.selected, .city-item.selected {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(67, 97, 238, 0.35);
+        }
+
+        .plate-types {
+            display: flex;
+            gap: 25px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .plate-type {
+            flex: 1;
+            min-width: 220px;
+            background: var(--light);
+            border: 2px solid #e9ecef;
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plate-type:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .plate-type.selected {
+            border-color: var(--primary);
+            box-shadow: 0 12px 30px rgba(67, 97, 238, 0.2);
+        }
+
+        .plate-type.selected::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 0;
+            height: 0;
+            border-top: 45px solid var(--primary);
+            border-left: 45px solid transparent;
+        }
+
+        .plate-type.selected::after {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        .plate-type-icon {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+
+        .blue-plate .plate-type-icon {
+            color: #1e88e5;
+        }
+
+        .green-plate .plate-type-icon {
+            color: #43a047;
+        }
+
+        .plate-type-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .plate-type-desc {
+            font-size: 1rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .energy-types {
+            display: flex;
+            gap: 18px;
+            margin-top: 25px;
+            justify-content: center;
+        }
+
+        .energy-type {
+            flex: 1;
+            max-width: 220px;
+            background: rgba(255, 255, 255, 0.8);
+            border: 2px solid rgba(6, 214, 160, 0.3);
+            border-radius: 15px;
+            padding: 18px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+
+        .energy-type i {
+            margin-right: 8px;
+        }
+
+        .energy-type.electric {
+            border-color: rgba(76, 201, 240, 0.4);
+        }
+
+        .energy-type.hybrid {
+            border-color: rgba(247, 37, 133, 0.4);
+        }
+
+        .energy-type:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .energy-type.electric:hover {
+            border-color: var(--electric);
+        }
+
+        .energy-type.hybrid:hover {
+            border-color: var(--hybrid);
+        }
+
+        .energy-type.selected {
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .energy-type.electric.selected {
+            background: var(--electric);
+            border-color: var(--electric);
+        }
+
+        .energy-type.hybrid.selected {
+            background: var(--hybrid);
+            border-color: var(--hybrid);
+        }
+
+        .generate-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 20px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.4);
+            margin-top: 15px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .generate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(67, 97, 238, 0.6);
+        }
+
+        .generate-btn:hover::before {
+            left: 100%;
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .plate-display {
+            background: linear-gradient(90deg, #1e88e5, #1976d2);
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            color: white;
+            font-weight: 800;
+            font-size: 3rem;
+            letter-spacing: 6px;
+            margin: 40px 0 30px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(30, 136, 229, 0.35);
+            border: 5px solid rgba(255, 255, 255, 0.3);
+            animation: platePulse 2s infinite alternate;
+        }
+
+        @keyframes platePulse {
+            0% { transform: scale(1); box-shadow: 0 15px 35px rgba(30, 136, 229, 0.35); }
+            100% { transform: scale(1.02); box-shadow: 0 20px 40px rgba(30, 136, 229, 0.5); }
+        }
+
+        .plate-display.green {
+            background: linear-gradient(90deg, #43a047, #2e7d32);
+            box-shadow: 0 15px 35px rgba(67, 160, 71, 0.35);
+            animation: platePulseGreen 2s infinite alternate;
+        }
+
+        @keyframes platePulseGreen {
+            0% { transform: scale(1); box-shadow: 0 15px 35px rgba(67, 160, 71, 0.35); }
+            100% { transform: scale(1.02); box-shadow: 0 20px 40px rgba(67, 160, 71, 0.5); }
+        }
+
+        .plate-display .region {
+            display: inline-block;
+            padding: 8px 20px;
+            background: white;
+            color: #e53935;
+            border-radius: 12px;
+            margin-right: 12px;
+            font-size: 2.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .history-title {
+            font-size: 1.4rem;
+            margin: 40px 0 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(67, 97, 238, 0.1);
+        }
+
+        .history-plates {
+            display: flex;
+            gap: 18px;
+            overflow-x: auto;
+            padding: 15px 5px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--primary) transparent;
+        }
+
+        .history-plates::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .history-plates::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+
+        .history-plate {
+            background: var(--light);
+            border-radius: 15px;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            min-width: 220px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            flex-shrink: 0;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .history-plate::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: var(--transition);
+        }
+
+        .history-plate:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .history-plate:hover::before {
+            transform: scaleX(1);
+        }
+
+        .history-plate.green {
+            background: rgba(67, 160, 71, 0.1);
+            color: #2e7d32;
+        }
+
+        .history-plate.green::before {
+            background: #43a047;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--gray);
+            font-size: 1rem;
+            background: var(--light);
+            border-top: 1px solid #e9ecef;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 900px) {
+            .content {
+                padding: 30px;
+            }
+            
+            .plate-display {
+                font-size: 2.5rem;
+                padding: 25px;
+            }
+            
+            header h1 {
+                font-size: 2.3rem;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .plate-types {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .plate-display {
+                font-size: 2rem;
+                letter-spacing: 4px;
+                padding: 20px;
+            }
+            
+            .plate-display .region {
+                font-size: 2rem;
+                padding: 6px 15px;
+            }
+            
+            .regions-grid, .cities-grid {
+                grid-template-columns: repeat(auto-fill, minmax(70px, 1fr));
+                gap: 15px;
+            }
+            
+            header {
+                padding: 25px 20px;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .card-title {
+                font-size: 1.4rem;
+            }
+            
+            .generate-btn {
+                font-size: 1.1rem;
+                padding: 18px;
+            }
+            
+            .history-plate {
+                min-width: 200px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <i class="fas fa-car header-icon"></i>
+            <h1><i class="fas fa-charging-station"></i> 中国车牌号生成器</h1>
+            <p>选择行政区、城市和车牌类型，生成符合规范的车牌号码</p>
+        </header>
+        
+        <div class="content">
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>选择行政区和城市</span>
+                </div>
+                <div class="selection-container">
+                    <div class="selection-group">
+                        <h3>选择行政区</h3>
+                        <div class="regions-grid" id="regions-container">
+                            <!-- 行政区会通过JS动态生成 -->
+                        </div>
+                    </div>
+                    
+                    <div class="selection-group">
+                        <h3>选择城市代号</h3>
+                        <div class="cities-grid" id="cities-container">
+                            <!-- 城市会通过JS动态生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-title">
+                    <i class="fas fa-tags"></i>
+                    <span>选择车牌类型</span>
+                </div>
+                <div class="plate-types">
+                    <div class="plate-type blue-plate selected" data-type="blue">
+                        <div class="plate-type-icon">
+                            <i class="fas fa-gas-pump"></i>
+                        </div>
+                        <div class="plate-type-title">蓝牌（传统燃油车）</div>
+                        <div class="plate-type-desc">普通小型汽车车牌，格式：京A·12345</div>
+                    </div>
+                    
+                    <div class="plate-type green-plate" data-type="new-energy">
+                        <div class="plate-type-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="plate-type-title">新能源车牌</div>
+                        <div class="plate-type-desc">绿色渐变车牌，格式：京A·D12345</div>
+                        
+                        <div class="energy-types">
+                            <div class="energy-type electric selected" data-energy="electric">
+                                <i class="fas fa-bolt"></i> 纯电动（D）
+                            </div>
+                            <div class="energy-type hybrid" data-energy="hybrid">
+                                <i class="fas fa-car-battery"></i> 混合动力（F）
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button class="generate-btn" id="generate-btn">
+                <i class="fas fa-random"></i> 生成随机车牌号
+            </button>
+            
+            <div class="plate-display blue" id="plate-display">
+                <span class="region">京</span>A·12345
+            </div>
+            
+            <div class="history-title">
+                <i class="fas fa-history"></i>
+                <span>生成历史记录</span>
+            </div>
+            <div class="history-plates" id="history-container">
+                <!-- 历史记录会通过JS动态生成 -->
+            </div>
+        </div>
+        
+        <div class="copyright">
+                <p>版权所有 | &copy; <span id="current-year"></span> Old-Town旧厂街运营团队</p>
+                <p>本站由 <a href="https://qm.qq.com/q/mVQ9eh0jGU" target="_blank">梦回游戏社区</a> 提供技术服务</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // 中国省级行政区和主要城市映射
+            const regionsData = {
+                '京': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'Y'],
+                '津': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+                '沪': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N'],
+                '渝': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+                '冀': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'R', 'T'],
+                '晋': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K'],
+                '蒙': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M'],
+                '辽': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P'],
+                '吉': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K'],
+                '黑': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'R'],
+                '苏': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N'],
+                '浙': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L'],
+                '皖': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'R', 'S'],
+                '闽': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K'],
+                '赣': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K'],
+                '鲁': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'U', 'V', 'Y'],
+                '豫': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'U'],
+                '鄂': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S'],
+                '湘': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'U'],
+                '粤': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'],
+                '桂': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M'],
+                '琼': ['A', 'B', 'C', 'D', 'E', 'F'],
+                '川': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'],
+                '贵': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J'],
+                '云': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'S'],
+                '藏': ['A', 'B', 'C', 'D', 'E', 'F', 'G'],
+                '陕': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'V'],
+                '甘': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P'],
+                '青': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H'],
+                '宁': ['A', 'B', 'C', 'D', 'E'],
+                '新': ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R']
+            };
+            
+            // 字母（排除I和O）
+            const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+            // 数字
+            const numbers = '0123456789';
+            
+            // 当前选中的行政区
+            let selectedRegion = '京';
+            // 当前选中的城市代号
+            let selectedCity = 'A';
+            // 当前选中的车牌类型
+            let selectedPlateType = 'blue';
+            // 当前选中的能源类型
+            let selectedEnergyType = 'electric';
+            // 生成历史
+            let history = [];
+            
+            // 初始化行政区选择
+            const regionsContainer = document.getElementById('regions-container');
+            Object.keys(regionsData).forEach(region => {
+                const regionItem = document.createElement('div');
+                regionItem.className = 'region-item';
+                if (region === selectedRegion) {
+                    regionItem.classList.add('selected');
+                }
+                regionItem.textContent = region;
+                regionItem.addEventListener('click', () => {
+                    // 移除之前选中的
+                    document.querySelector('.region-item.selected').classList.remove('selected');
+                    // 设置当前选中
+                    regionItem.classList.add('selected');
+                    selectedRegion = region;
+                    
+                    // 更新城市选择
+                    updateCities();
+                });
+                regionsContainer.appendChild(regionItem);
+            });
+            
+            // 初始化城市选择
+            const citiesContainer = document.getElementById('cities-container');
+            function updateCities() {
+                citiesContainer.innerHTML = '';
+                const cities = regionsData[selectedRegion];
+                cities.forEach(city => {
+                    const cityItem = document.createElement('div');
+                    cityItem.className = 'city-item';
+                    if (city === selectedCity) {
+                        cityItem.classList.add('selected');
+                    }
+                    cityItem.textContent = city;
+                    cityItem.addEventListener('click', () => {
+                        // 移除之前选中的
+                        document.querySelector('.city-item.selected')?.classList.remove('selected');
+                        // 设置当前选中
+                        cityItem.classList.add('selected');
+                        selectedCity = city;
+                    });
+                    citiesContainer.appendChild(cityItem);
+                });
+            }
+            
+            // 初始化城市列表
+            updateCities();
+            
+            // 车牌类型选择
+            const plateTypes = document.querySelectorAll('.plate-type');
+            plateTypes.forEach(type => {
+                type.addEventListener('click', () => {
+                    // 移除之前选中的
+                    document.querySelector('.plate-type.selected').classList.remove('selected');
+                    // 设置当前选中
+                    type.classList.add('selected');
+                    selectedPlateType = type.dataset.type;
+                    
+                    // 更新车牌显示区域的样式
+                    const plateDisplay = document.getElementById('plate-display');
+                    plateDisplay.className = 'plate-display';
+                    plateDisplay.classList.add(selectedPlateType === 'blue' ? 'blue' : 'green');
+                });
+            });
+            
+            // 能源类型选择
+            const energyTypes = document.querySelectorAll('.energy-type');
+            energyTypes.forEach(type => {
+                type.addEventListener('click', () => {
+                    // 移除之前选中的
+                    document.querySelector('.energy-type.selected').classList.remove('selected');
+                    // 设置当前选中
+                    type.classList.add('selected');
+                    selectedEnergyType = type.dataset.energy;
+                });
+            });
+            
+            // 生成车牌号
+            function generatePlateNumber() {
+                let plateNumber = selectedRegion + selectedCity + '·';
+                
+                if (selectedPlateType === 'blue') {
+                    // 蓝牌：5位数字字母组合
+                    for (let i = 0; i < 5; i++) {
+                        // 最后一位只能是数字
+                        const charSet = (i === 4) ? numbers : numbers + letters;
+                        plateNumber += charSet.charAt(Math.floor(Math.random() * charSet.length));
+                    }
+                } else {
+                    // 新能源车牌
+                    // 添加能源类型标识
+                    plateNumber += (selectedEnergyType === 'electric') ? 'D' : 'F';
+                    
+                    // 5位数字字母组合（最后一位必须是数字）
+                    for (let i = 0; i < 5; i++) {
+                        const charSet = (i === 4) ? numbers : numbers + letters;
+                        plateNumber += charSet.charAt(Math.floor(Math.random() * charSet.length));
+                    }
+                }
+                
+                return plateNumber;
+            }
+            
+            // 显示车牌
+            function displayPlateNumber(plateNumber) {
+                const plateDisplay = document.getElementById('plate-display');
+                // 行政区部分单独显示
+                const region = plateNumber.substring(0, 1);
+                const rest = plateNumber.substring(1);
+                plateDisplay.innerHTML = `<span class="region">${region}</span>${rest}`;
+                
+                // 添加到历史记录
+                history.unshift(plateNumber);
+                if (history.length > 8) {
+                    history.pop();
+                }
+                updateHistory();
+            }
+            
+            // 更新历史记录
+            function updateHistory() {
+                const historyContainer = document.getElementById('history-container');
+                historyContainer.innerHTML = '';
+                
+                history.forEach(plate => {
+                    const plateElement = document.createElement('div');
+                    plateElement.className = 'history-plate';
+                    if (selectedPlateType === 'new-energy') {
+                        plateElement.classList.add('green');
+                    }
+                    plateElement.textContent = plate;
+                    historyContainer.appendChild(plateElement);
+                });
+            }
+            
+            // 生成按钮事件
+            document.getElementById('generate-btn').addEventListener('click', () => {
+                const plateNumber = generatePlateNumber();
+                displayPlateNumber(plateNumber);
+            });
+            
+            // 初始化显示一个车牌
+            displayPlateNumber(generatePlateNumber());
+
+            // 新增复制功能
+            const copyBtn = document.getElementById('copy-btn');
+            const copyToast = document.getElementById('copy-toast');
+            const plateDisplay = document.getElementById('plate-display');
+
+            copyBtn.addEventListener('click', () => {
+                // 获取车牌号文本
+                const plateNumber = plateDisplay.textContent.trim();
+
+                // 复制到剪贴板
+                navigator.clipboard.writeText(plateNumber).then(() => {
+                    // 显示复制成功提示
+                    copyToast.textContent = '复制成功！';
+                    copyToast.style.opacity = '1';
+
+                    // 更改按钮状态
+                    copyBtn.innerHTML = '<i class="fas fa-check"></i> 已复制';
+                    copyBtn.style.background = 'linear-gradient(90deg, var(--gray), #6c757d)';
+
+                    // 恢复按钮状态和隐藏提示
+                    setTimeout(() => {
+                        copyToast.style.opacity = '0';
+                        copyBtn.innerHTML = '<i class="fas fa-copy"></i> 复制车牌号';
+                        copyBtn.style.background = 'linear-gradient(90deg, var(--success), #05b88b)';
+                    }, 2000);
+                }).catch(err => {
+                    console.error('复制失败:', err);
+                    copyToast.textContent = '复制失败，请手动复制';
+                    copyToast.style.opacity = '1';
+                    setTimeout(() => copyToast.style.opacity = '0', 2000);
+                });
+            });
+        });
+    </script>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

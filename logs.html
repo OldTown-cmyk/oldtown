@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FiveM旧厂街 - 更新日志</title>
+<meta name="description" content="旧厂街服务器更新日志，记录每个版本的新增内容、玩法调整与问题修复。">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            color: #747d8c;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            margin-top: 30px;
+        }
+        
+        .copyright a {
+            color: #4da6ff; /* 浅蓝色 */
+            text-decoration: none; /* 去掉下划线 */
+            transition: color 0.3s ease;
+        }
+        
+        .copyright a:hover {
+            color: #80b3ff; /* 鼠标悬停时颜色变亮 */
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1a2a3a, #2c3e50);
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--secondary);
+        }
+
+        .logo-text {
+            font-size: 2rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, var(--secondary), var(--success));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-info {
+            display: flex;
+            gap: 30px;
+        }
+
+        .release-date {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 15px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .history-btn {
+            background: linear-gradient(45deg, var(--secondary), #2980b9);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .history-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(45deg, #2980b9, var(--secondary));
+        }
+
+        .history-btn:active {
+            transform: translateY(0);
+        }
+
+        .changelog-container {
+            background: rgba(30, 40, 50, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 30px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .version-badge {
+            background: linear-gradient(45deg, var(--accent), #c0392b);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .update-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--secondary), var(--success));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .changelog-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .changelog-item {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border-left: 4px solid var(--secondary);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .changelog-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.5s;
+        }
+
+        .changelog-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 4px solid var(--success);
+        }
+
+        .changelog-item:hover::before {
+            left: 100%;
+        }
+
+        .changelog-item h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            color: var(--secondary);
+        }
+
+        .changelog-item p {
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+            padding-left: 30px;
+        }
+
+        .changelog-category {
+            font-weight: 600;
+            margin-top: 25px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            color: var(--success);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .history-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .history-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #2c3e50, #1a2a3a);
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+            transform: scale(0.9);
+            transition: transform 0.4s ease;
+        }
+
+        .history-modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .modal-header h2 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--light);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent);
+        }
+
+        .versions-list {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: 70vh;
+        }
+
+        .version-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .version-card:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.08);
+            border-left: 3px solid var(--success);
+        }
+
+        .version-card.selected {
+            background: rgba(52, 152, 219, 0.15);
+            border-left: 3px solid var(--success);
+        }
+
+        .version-card h3 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--secondary);
+        }
+
+        .version-date {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-top: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 30px;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .logo {
+                justify-content: center;
+            }
+            
+            .header-info {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .changelog-container {
+                padding: 20px;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-code-branch logo-icon"></i>
+                <h1 class="logo-text">旧厂街更新日志</h1>
+            </div>
+            <div class="header-info">
+                <div class="release-date">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span id="current-date">2025-07-04</span>
+                </div>
+                <button class="history-btn" id="history-btn">
+                    <i class="fas fa-history"></i>
+                    历史版本
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="changelog-container">
+                <div class="version-badge" id="current-version">v2.5.0</div>
+                <h2 class="update-title">旧厂街重大更新：夏季狂欢</h2>
+                
+                <div class="changelog-content">
+                    <h3 class="changelog-category">
+                        <i class="fas fa-star"></i>
+                        新增内容
+                    </h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item">
+                            <h3><i class="fas fa-plus-circle"></i> 新道路</h3>
+                            <p>新增长度约为3km的佩里科岛跨海大桥</p>
+                        </li>
+                        <li class="changelog-item">
+                            <h3><i class="fas fa-plus-circle"></i> 新玩法</h3>
+                            <p>新增跑材料等任务系统，参加即可获得丰厚奖励</p>
+                        </li>
+                        <li class="changelog-item">
+                            <h3><i class="fas fa-plus-circle"></i> 全新载具系统</h3>
+                            <p>新增12款夏季主题载具，包含跑车、游艇和沙滩车，支持深度改装</p>
+                        </li>
+                        <li class="changelog-item">
+                            <h3><i class="fas fa-plus-circle"></i> 贸易市场</h3>
+                            <p>新增贸易市场，位置位于中庭附近，进入即可售卖身上的物品!</p>
+                        </li>
+                    </ul>
+                    
+                    <h3 class="changelog-category">
+                        <i class="fas fa-wrench"></i>
+                        优化改进
+                    </h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item">
+                            <h3><i class="fas fa-tools"></i> 经济系统调整</h3>
+                            <p>优化任务奖励分配，平衡游戏内经济系统，减少通货膨胀</p>
+                        </li>
+                        <li class="changelog-item">
+                            <h3><i class="fas fa-tools"></i> 动作菜单调整</h3>
+                            <p>更新超过200个角色动画，提升动作流畅度和真实感</p>
+                        </li>
+                        <li class="changelog-item">
+                            <h3><i class="fas fa-tools"></i> 服务器性能优化</h3>
+                            <p>优化服务器端脚本，减少延迟，提升同时在线玩家上限至250人</p>
+                        </li>
+                    </ul>
+                    
+                    <h3 class="changelog-category">
+                        <i class="fas fa-bug"></i>
+                        问题修复
+                    </h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item">
+                            <h3><i class="fas fa-bug"></i> 修复车辆穿模问题</h3>
+                            <p>修复特定情况下车辆与建筑物穿模的问题</p>
+                        </li>
+                        <li class="changelog-item">
+                            <h3><i class="fas fa-bug"></i> 解决任务卡点问题</h3>
+                            <p>修复"材料客"任务中NPC偶尔不触发的问题</p>
+                        </li>
+                        <li class="changelog-item">
+                            <h3><i class="fas fa-bug"></i> 修复物品复制漏洞</h3>
+                            <p>修复通过特定操作可复制稀有物品的漏洞</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+        
+                <div class="copyright">
+                <p>版权所有 | &copy; <span id="current-year"></span> Old-Town旧厂街运营团队</p>
+                <p>本站由 <a href="https://qm.qq.com/q/mVQ9eh0jGU" target="_blank">梦回游戏社区</a> 提供技术服务</p>
+            </div>
+    </div>
+    
+    <!-- 历史版本模态框 -->
+    <div class="history-modal" id="history-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-history"></i> 历史版本更新日志</h2>
+                <button class="close-modal" id="close-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="versions-list" id="versions-list">
+                <!-- 历史版本将通过JS动态生成 -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 更新日志数据
+        const changelogs = [
+                    {
+                version: "v1.0.5",
+                date: "2025-08-13",
+                title: "25.8.13更新日志",
+                content: `
+                    <h3 class="changelog-category"><i class="fas fa-star"></i> 新增内容</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 竞技馆</h3><p>玩家可前往地图上的金库竞技馆开始竞技馆玩法</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新内饰</h3><p>增加市政厅内饰、新的医院内饰、管理组内饰、以及大量帮派内饰和别墅</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新系统</h3><p>更换加油站系统，实现电车充电，油车加油</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新功能</h3><p>新增猫咖职业，玩家可在猫咖购买咖啡、以及牛肉炒饭(由玩家运营)</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新玩法</h3><p>增加了狩猎玩法，玩家可前往地图的狩猎开始打猎工作</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新玩法</h3><p>增加了赛车玩法，玩家可前往地图的赛车点进行赛车</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新玩法</h3><p>玩家可前往地图的赛车俱乐部开始属于自己与朋友的比赛</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新增安全区</h3><p>新增了贸易中心、市中心医院、医疗部、应急部、卫健委以及旧厂联盟的安全区</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 服务点</h3><p>在洛圣都改车行新增服务点，玩家可在服务点按[E]修车以及洗车</p></li>
+                    </ul>
+                    
+                    <h3 class="changelog-category"><i class="fas fa-wrench"></i> 优化改进</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> 玩法修改</h3><p>橙子园位置更换，增加UI摘橙子的玩法，更加美观</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> 合成台</h3><p>合成台更新物品以及更换了位置</p></li>
+                    </ul>
+                    
+                    <h3 class="changelog-category"><i class="fas fa-bug"></i> 问题修复</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 修复X投降逻辑问题</h3><p>修复按X投降同时可拿枪以及上车的问题</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 修复按Z的问题</h3><p>修复按Z会自动跳舞的问题</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 修复车店问题</h3><p>修复车店不显示中文的问题</p></li>
+                    </ul>
+                `
+            },
+            {
+                version: "v1.0.4",
+                date: "2025-07-06",
+                title: "25.7.06更新日志",
+                content: `
+                    <h3 class="changelog-category"><i class="fas fa-star"></i> 新增内容</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新玩法</h3><p>玩家前往地图上的草场即可开始割草工作</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新玩法</h3><p>玩家前往地图上的披萨店即可开始披萨配送工作</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新玩法</h3><p>玩家前往地图上抓虾蟹的即可开始抓虾蟹，抓到的虾蟹可在贸易中心售卖！</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新玩法</h3><p>玩家前往地图上橙子园的即可开始摘橙子，摘到的橙子可在贸易中心售卖！</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新功能</h3><p>更新中国车牌，需要更换的请资讯管理员</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新UI</h3><p>更新了服务器的UI界面，更加舒适美观</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新状态栏</h3><p>更新了服务器饥饿、口渴值的HUD更加直观与美观</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 方位显示</h3><p>小地图右侧可查看到当前朝向与所在位置</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新增安全区</h3><p>新增了贸易中心、市中心医院、医疗部、应急部、卫健委以及旧厂联盟的安全区</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 服务点</h3><p>在洛圣都改车行新增服务点，玩家可在服务点按[E]修车以及洗车</p></li>
+                    </ul>
+                    
+                    <h3 class="changelog-category"><i class="fas fa-wrench"></i> 优化改进</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> 提示</h3><p>更改了游戏提示的内容以及修改一些错别字</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> 合成台</h3><p>合成台更新物品以及更换了位置</p></li>
+                    </ul>
+                    
+                    <h3 class="changelog-category"><i class="fas fa-bug"></i> 问题修复</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 修复X投降逻辑问题</h3><p>修复按X投降同时可拿枪以及上车的问题</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 修复按Z的问题</h3><p>修复按Z会自动跳舞的问题</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 修复车店问题</h3><p>修复车店不显示中文的问题</p></li>
+                    </ul>
+                `
+            },
+            {
+                version: "v1.0.3",
+                date: "2025-07-01",
+                title: "旧厂街重大更新：夏季狂欢",
+                content: `
+                    <h3 class="changelog-category"><i class="fas fa-star"></i> 新增内容</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新道路</h3><p>新增全长约为3km的佩里科岛跨海大桥</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 材料客</h3><p>新增材料客任务，将材料提交到任务点即可获得报酬以及奖励!</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 全新载具系统</h3><p>新增12款夏季主题载具，包含跑车、游艇和沙滩车，支持深度改装</p></li>
+                    </ul>
+                    
+                    <h3 class="changelog-category"><i class="fas fa-wrench"></i> 优化改进</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> 经济系统调整</h3><p>优化任务奖励分配，平衡游戏内经济系统，减少通货膨胀</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> 动作菜单升级</h3><p>更新超过200个角色动画，提升动作流畅度和真实感</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> 服务器性能优化</h3><p>优化服务器端脚本，减少延迟，提升在线玩家上限</p></li>
+                    </ul>
+                    
+                    <h3 class="changelog-category"><i class="fas fa-bug"></i> 问题修复</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 修复车辆穿模问题</h3><p>修复特定情况下车辆与建筑物穿模的问题</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 解决任务卡点问题</h3><p>修复"材料客"任务中NPC偶尔不触发的问题</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 修复物品复制漏洞</h3><p>修复通过特定操作可复制稀有物品的漏洞</p></li>
+                    </ul>
+                `
+            },
+            {
+                version: "v1.0.2",
+                date: "2024-07-30",
+                title: "平衡性调整与优化",
+                content: `
+                    <h3 class="changelog-category"><i class="fas fa-wrench"></i> 优化改进</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> PVP系统调整</h3><p>调整武器伤害系数，优化PVP平衡性</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> 任务奖励优化</h3><p>提高部分低收益任务的奖励，增加游戏内经济活力</p></li>
+                    </ul>
+                    
+                    <h3 class="changelog-category"><i class="fas fa-bug"></i> 问题修复</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 修复车辆消失问题</h3><p>修复玩家载具在特定区域意外消失的问题</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 解决UI显示错误</h3><p>修复部分界面元素重叠和显示错误的问题</p></li>
+                    </ul>
+                `
+            },
+            {
+                version: "v1.0.1",
+                date: "2024-07-25",
+                title: "玩法拓展",
+                content: `
+                    <h3 class="changelog-category"><i class="fas fa-star"></i> 新增内容</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 新区域：拳击场</h3><p>新增可交互的拳击场，玩家可参与搏击比赛</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-plus-circle"></i> 黑市交易系统</h3><p>新增黑市，可交易稀有物品和毒品</p></li>
+                    </ul>
+                    
+                    <h3 class="changelog-category"><i class="fas fa-wrench"></i> 优化改进</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> 帮派系统升级</h3><p>优化帮派管理系统，新增更多帮派互动功能</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> 警察UI菜单增强</h3><p>提升警察职业的游玩体验</p></li>
+                    </ul>
+                `
+            },
+            {
+                version: "v1.0.0",
+                date: "2024-07-18",
+                title: "稳定性更新",
+                content: `
+                    <h3 class="changelog-category"><i class="fas fa-wrench"></i> 优化改进</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> 服务器稳定性提升</h3><p>优化服务器资源分配，减少崩溃情况</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-tools"></i> 数据库优化</h3><p>优化数据库查询，提高数据读写效率</p></li>
+                    </ul>
+                    
+                    <h3 class="changelog-category"><i class="fas fa-bug"></i> 问题修复</h3>
+                    <ul class="changelog-list">
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 修复角色数据丢失问题</h3><p>修复极端情况下角色数据可能丢失的问题</p></li>
+                        <li class="changelog-item"><h3><i class="fas fa-bug"></i> 解决任务进度重置问题</h3><p>修复部分玩家任务进度意外重置的问题</p></li>
+                    </ul>
+                `
+            }
+        ];
+
+        // DOM元素
+        const historyBtn = document.getElementById('history-btn');
+        const historyModal = document.getElementById('history-modal');
+        const closeModal = document.getElementById('close-modal');
+        const versionsList = document.getElementById('versions-list');
+        const currentDate = document.getElementById('current-date');
+        const currentVersion = document.getElementById('current-version');
+        const changelogContainer = document.querySelector('.changelog-container');
+        const updateTitle = document.querySelector('.update-title');
+        const changelogContent = document.querySelector('.changelog-content');
+
+        // 初始化显示最新日志
+        function displayLatestChangelog() {
+            const latest = changelogs[0];
+            currentDate.textContent = latest.date;
+            currentVersion.textContent = latest.version;
+            updateTitle.textContent = latest.title;
+            changelogContent.innerHTML = latest.content;
+        }
+
+        // 显示历史版本列表
+        function displayVersionList() {
+            versionsList.innerHTML = '';
+            
+            changelogs.forEach(log => {
+                const versionCard = document.createElement('div');
+                versionCard.className = 'version-card';
+                versionCard.innerHTML = `
+                    <h3><i class="fas fa-code-branch"></i> ${log.version} - ${log.title}</h3>
+                    <div class="version-date">${log.date}</div>
+                `;
+                
+                versionCard.addEventListener('click', () => {
+                    // 更新主内容区域
+                    currentDate.textContent = log.date;
+                    currentVersion.textContent = log.version;
+                    updateTitle.textContent = log.title;
+                    changelogContent.innerHTML = log.content;
+                    
+                    // 添加选中效果
+                    document.querySelectorAll('.version-card').forEach(card => {
+                        card.classList.remove('selected');
+                    });
+                    versionCard.classList.add('selected');
+                    
+                    // 关闭模态框
+                    historyModal.classList.remove('active');
+                });
+                
+                versionsList.appendChild(versionCard);
+            });
+        }
+
+        // 事件监听
+        historyBtn.addEventListener('click', () => {
+            historyModal.classList.add('active');
+            displayVersionList();
+        });
+
+        closeModal.addEventListener('click', () => {
+            historyModal.classList.remove('active');
+        });
+
+        // 点击模态框外部关闭
+        historyModal.addEventListener('click', (e) => {
+            if (e.target === historyModal) {
+                historyModal.classList.remove('active');
+            }
+        });
+
+        // 初始化页面
+        displayLatestChangelog();
+    </script>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

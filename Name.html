@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旧厂街档案查询系统</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="旧厂街警署局户籍管理部档案查询系统（授权访问）。">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --dark: #0f1c2e;
+            --darker: #0a1423;
+            --light: #f5f8fa;
+            --accent: #ff6b6b;
+            --success: #4caf50;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, var(--darker), var(--dark));
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+            color: #a0b3c6;
+        }
+        
+        .search-container {
+            background: rgba(15, 30, 46, 0.7);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 15px 20px;
+            border-radius: 10px;
+            border: none;
+            background: rgba(10, 20, 35, 0.8);
+            color: var(--light);
+            font-size: 1.1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.3);
+        }
+        
+        .search-box button {
+            padding: 15px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-box button:hover {
+            background: #0d5bb8;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(26, 115, 232, 0.4);
+        }
+        
+        .examples {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .examples span {
+            background: rgba(26, 115, 232, 0.2);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .examples span:hover {
+            background: rgba(26, 115, 232, 0.4);
+            transform: translateY(-2px);
+        }
+        
+        .results-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .player-card {
+            background: rgba(15, 30, 46, 0.8);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .player-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+            /* 添加或修改以下样式 */
+            .player-header {
+                align-items: center;
+                gap: 10px;
+            }
+            .player-logo {
+                width: 48px;
+                height: 48px;
+                border-radius: 50%;
+                object-fit: cover;
+                background: rgba(255, 255, 255, 0.08);
+                border: 2px solid rgba(255, 255, 255, 0.18);
+                flex-shrink: 0;
+            }
+        
+        .player-header {
+            background: rgba(26, 115, 232, 0.3);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .player-avatar {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-right: 20px;
+        }
+        
+        .player-name {
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+        
+        .player-id {
+            color: #a0b3c6;
+            font-size: 0.9rem;
+        }
+        
+        .player-details {
+            padding: 25px;
+        }
+        
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+        
+        .detail-label {
+            color: #a0b3c6;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .detail-value {
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .stats-card {
+            background: rgba(15, 30, 46, 0.8);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .stats-card h2 {
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+        
+        .no-results {
+            text-align: center;
+            padding: 50px;
+            grid-column: 1 / -1;
+            color: #a0b3c6;
+        }
+        
+        .no-results i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            margin-top: 50px;
+            color: #a0b3c6;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .loading {
+            display: flex;
+            justify-content: center;
+            padding: 30px;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(26, 115, 232, 0.3);
+            border-radius: 50%;
+            border-top: 5px solid var(--primary);
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .system-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(10, 20, 35, 0.5);
+            border-radius: 10px;
+        }
+        
+        .system-info-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 15px;
+        }
+        
+        .system-info-label {
+            color: #a0b3c6;
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .system-info-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+            
+            header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .results-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .system-info {
+                flex-wrap: wrap;
+            }
+            
+            .system-info-item {
+                flex: 1 0 50%;
+                margin-bottom: 15px;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-id-card"></i> 旧厂街档案查询系统</h1>
+            <p>--旧厂街警署局户籍管理部--</p>
+            <p style="font-size:13px;color:#7d8b99;margin-top:10px;">
+              <i class="fas fa-lock"></i> 授权访问 · 手机号已脱敏 · 查询行为会被记录
+            </p>
+        </header>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="输入玩家姓名 (如: John Doe 或 John)" autocomplete="off">
+                <button id="searchBtn"><i class="fas fa-search"></i> 查询玩家</button>
+            </div>
+            <p style="text-align: center; margin-bottom: 15px; color: #a0b3c6;">尝试搜索: 
+                <span class="examples">
+                    <!-- 示例将通过JS动态生成 -->
+                </span>
+            </p>
+        </div>
+        
+        <div class="stats-container">
+            <div class="stats-card">
+                <h2><i class="fas fa-chart-bar"></i> 玩家身高分布</h2>
+                <div class="chart-container">
+                    <canvas id="heightChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="stats-card">
+                <h2><i class="fas fa-server"></i> 服务器信息</h2>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-database"></i> 服务器</div>
+                    <div class="detail-value" style="color: #4caf50;">正常运行</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-table"></i> ⭐系统版本</div>
+                    <div class="detail-value" style="color: #4caf50;">1.5.1</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-plug"></i> 数据库连接状态</div>
+                    <div class="detail-value" id="dbStatus">检查中...</div>
+                </div>
+                <div class="detail-row">
+                    <div class="detail-label"><i class="fas fa-user"></i> 玩家总数</div>
+                    <div class="detail-value" id="playerCount">加载中...</div>
+                </div>
+            </div>
+        </div>
+        
+          <div style="position: absolute; top: 20px; right: 20px;">
+            <a href="index.html" class="btn-return" style="display: inline-block; padding: 8px 16px; background-color: #2c3e50; color: white; text-decoration: none; border-radius: 4px; font-weight: bold;">
+            <i class="fas fa-home"></i> 返回官网
+            </a>
+        </div>
+
+        <div class="results-container" id="resultsContainer">
+            <div class="loading" id="loadingIndicator">
+                <div class="spinner"></div>
+            </div>
+        </div>
+        
+        <div class="system-info">
+            <div class="system-info-item">
+                <div class="system-info-label">服务器名称</div>
+                <div class="system-info-value">旧厂街</div>
+            </div>
+            <div class="system-info-item">
+                <div class="system-info-label">系统</div>
+                <div class="system-info-value">玩家档案查询系统</div>
+            </div>
+            <div class="system-info-item">
+                <div class="system-info-label">系统版本</div>
+                <div class="system-info-value">1.5.1</div>
+            </div>
+            <div class="system-info-item">
+                <div class="system-info-label">服务器运行状态</div>
+                <div class="system-info-value" style="color: green;">正常运行</div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>旧厂街玩家档案查询系统 &copy; 2025 | 梦回游戏社区</p>
+        </footer>
+    </div>
+
+    <script>
+        // DOM元素
+        const searchInput = document.getElementById('searchInput');
+        const searchBtn = document.getElementById('searchBtn');
+        const resultsContainer = document.getElementById('resultsContainer');
+        const examplesContainer = document.querySelector('.examples');
+        const dbStatus = document.getElementById('dbStatus');
+        const playerCount = document.getElementById('playerCount');
+        const loadingIndicator = document.getElementById('loadingIndicator');
+        
+        // ===== 后端接口 =====
+        // 推荐部署：用 Nginx 反向代理把本站 /api 转发到 server.js（同源，无需 CORS）。
+        // 若前后端分离，请在 <head> 里先定义 window.OT_API_BASE = 'https://api.你的域名'。
+        const API_BASE_URL = (function () {
+            if (typeof window.OT_API_BASE === 'string' && window.OT_API_BASE) {
+                return window.OT_API_BASE.replace(/\/+$/, '');
+            }
+            // 直接用浏览器打开本文件（file://）时没有同源后端，回落到本机接口
+            if (location.protocol === 'file:') return 'http://127.0.0.1:3000';
+            return '';
+        })();
+
+        // 网络层错误说人话，别丢一句 Failed to fetch
+        function netHint(error) {
+            const msg = (error && error.message) || '';
+            if (error && (error.name === 'TypeError' || /Failed to fetch|NetworkError|Load failed/i.test(msg))) {
+                return '连不上接口（' + (API_BASE_URL || location.origin) + '）。请先在本机执行 npm start 启动 server.js，再刷新本页。';
+            }
+            return msg || '未知错误';
+        }
+
+        // 访问口令：从 ?token=xxx 读取并记住，或由管理员预写入 localStorage
+        const ACCESS_TOKEN = (function () {
+            const q = new URLSearchParams(location.search).get('token');
+            if (q) { try { localStorage.setItem('ot_token', q); } catch (e) {} return q; }
+            try { return localStorage.getItem('ot_token') || ''; } catch (e) { return ''; }
+        })();
+
+        // 统一请求：带口令 + 同源凭据
+        function apiFetch(path) {
+            const headers = {};
+            if (ACCESS_TOKEN) headers['X-Access-Token'] = ACCESS_TOKEN;
+            return fetch(API_BASE_URL + path, { headers: headers, credentials: 'same-origin' });
+        }
+
+        // 手机号脱敏（服务端已脱敏，这里二次兜底）
+        function maskPhone(v) {
+            if (!v) return '未注册';
+            const s = String(v);
+            if (s.length < 7) return s.replace(/\d(?=\d{2})/g, '*');
+            return s.slice(0, 3) + '****' + s.slice(-2);
+        }
+        
+        // 初始化图表 //
+        function initChart() {
+            return new Chart(
+                document.getElementById('heightChart'),
+                {
+                    type: 'bar',
+                    data: {
+                        labels: ['150-160', '161-170', '171-180', '181-190', '191-200'],
+                        datasets: [{
+                            label: '玩家数量',
+                            data: [0, 0, 0, 0, 0],
+                            backgroundColor: 'rgba(26, 115, 232, 0.7)',
+                            borderColor: 'rgba(26, 115, 232, 1)',
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: '#a0b3c6'
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    color: '#a0b3c6'
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.05)'
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    color: '#a0b3c6'
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.05)'
+                                }
+                            }
+                        }
+                    }
+                }
+            );
+        }
+        
+        const heightChart = initChart();
+        
+        // 格式化日期 //
+        function formatDate(dateString) {
+            if (!dateString) return '未知';
+            // 解析日/月/年格式并转换为年-月-日
+            const parts = dateString.split('/');
+            if (parts.length === 3) {
+                const day = parts[0].padStart(2, '0');
+                const month = parts[1].padStart(2, '0');
+                const year = parts[2];
+                dateString = `${year}-${month}-${day}`;
+            }
+            const date = new Date(dateString);
+            return date.toLocaleDateString('zh-CN', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+        
+        // 生成玩家卡片 //
+        function generatePlayerCard(player) {
+            const fullName = `${player.firstname} ${player.lastname}`;
+            return `
+                <div class="player-card">
+                    <div class="player-header">
+                        <!-- 优先用数据库里的 QQ 头像，取不到再退回本地图 -->
+                        <img src="${player.avatar || 'user_pfp.png'}"
+                             data-fallback="user_pfp.png"
+                             alt="头像" class="player-logo"
+                             referrerpolicy="no-referrer"
+                             onerror="this.onerror=null;this.src=this.dataset.fallback;">
+                        <div>
+                            <div class="player-name">${fullName}</div>
+                        </div>
+                    </div>
+                    <div class="player-details">
+                        <div class="detail-row">
+                            <div class="detail-label"><i class="fas fa-user"></i> 姓名</div>
+                            <div class="detail-value">${fullName}</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label"><i class="fas fa-birthday-cake"></i> 生日</div>
+                            <div class="detail-value">${formatDate(player.dateofbirth)}</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label"><i class="fas fa-ruler-vertical"></i> 身高</div>
+                            <div class="detail-value">${player.height || 'N/A'}</div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-label"><i class="fas fa-phone"></i> 手机号</div>
+                            <div class="detail-value">${player.game_phone
+                                ? player.game_phone
+                                : (player.phone_number ? maskPhone(player.phone_number) : '未注册')}</div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        
+        // 显示数据库状态
+        function showDBStatus(connected, count) {
+            if (connected) {
+                dbStatus.innerHTML = '<span style="color: var(--success);">已连接</span>';
+                playerCount.textContent = count || 'N/A';
+            } else {
+                // 用 file:// 打开且连不上时，给一条绕开文件的出路：直接走本地服务
+                const viaServer = 'http://127.0.0.1:3000/Name.html' + (ACCESS_TOKEN ? '?token=' + encodeURIComponent(ACCESS_TOKEN) : '');
+                dbStatus.innerHTML = '<span style="color: var(--accent);">连接失败</span>' +
+                    (location.protocol === 'file:'
+                        ? `<br><a href="${viaServer}" style="color:#6ea8ff;font-size:12px;text-decoration:none;">改用服务地址打开 →</a>`
+                        : '');
+                playerCount.textContent = 'N/A';
+            }
+        }
+        
+        // 获取示例玩家
+        async function fetchSamplePlayers() {
+            try {
+                const response = await apiFetch('/api/sample-players');
+                if (!response.ok) return;
+                const data = await response.json();
+                
+                if (data.success && data.players.length > 0) {
+                    generateExamples(data.players);
+                }
+            } catch (error) {
+                console.error('获取示例玩家失败:', error);
+            }
+        }
+        
+        // 生成示例
+        function generateExamples(players) {
+            examplesContainer.innerHTML = '';
+            players.forEach(player => {
+                const fullName = `${player.firstname} ${player.lastname}`;
+                const example = document.createElement('span');
+                example.textContent = fullName;
+                example.addEventListener('click', () => {
+                    searchInput.value = fullName;
+                    searchPlayers(fullName);
+                });
+                examplesContainer.appendChild(example);
+            });
+        }
+        
+        // 搜索玩家
+        async function searchPlayers(query) {
+            loadingIndicator.style.display = 'flex';
+            resultsContainer.innerHTML = '';
+            
+            try {
+                const response = await apiFetch(`/api/search?query=${encodeURIComponent(query)}`);
+
+                if (response.status === 401 || response.status === 403) {
+                    showAuthNotice();
+                    return;
+                }
+
+                const data = await response.json();
+                
+                if (data.success) {
+                    displayResults(data.players);
+                    updateStats(data.stats);
+                } else {
+                    showError(data.message);
+                }
+            } catch (error) {
+                showError(`查询失败：${netHint(error)}`);
+            } finally {
+                loadingIndicator.style.display = 'none';
+            }
+        }
+        
+        // 更新统计数据
+        function updateStats(stats) {
+            if (stats && stats.heightDistribution) {
+                heightChart.data.datasets[0].data = stats.heightDistribution;
+                heightChart.update();
+            }
+            
+            if (stats && stats.totalPlayers) {
+                playerCount.textContent = stats.totalPlayers;
+            }
+        }
+        
+        // 显示搜索结果
+        function displayResults(players) {
+            if (!players || players.length === 0) {
+                resultsContainer.innerHTML = `
+                    <div class="no-results">
+                        <i class="fas fa-user-slash"></i>
+                        <h3>未找到匹配的玩家</h3>
+                        <p>请尝试使用不同的搜索词</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            resultsContainer.innerHTML = players.map(player => 
+                generatePlayerCard(player)
+            ).join('');
+        }
+        
+        // 未授权提示
+        function showAuthNotice() {
+            resultsContainer.innerHTML = `
+                <div class="no-results">
+                    <i class="fas fa-lock"></i>
+                    <h3>需要访问授权</h3>
+                    <p>本系统仅限旧厂街警署局户籍管理部授权人员使用。<br>
+                    请向管理员获取访问口令，并通过 <code>Name.html?token=你的口令</code> 打开本页。</p>
+                </div>
+            `;
+            dbStatus.innerHTML = '<span style="color: var(--accent);">未授权</span>';
+            playerCount.textContent = '—';
+        }
+
+        // 显示错误
+        function showError(message) {
+            resultsContainer.innerHTML = `
+                <div class="no-results">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>请求失败</h3>
+                    <p>${message}</p>
+                </div>
+            `;
+        }
+        
+        // 检查数据库连接
+        async function checkDatabaseConnection() {
+            try {
+                const response = await apiFetch('/api/check-db');
+                if (!response.ok) { showDBStatus(false); return; }
+                const data = await response.json();
+                showDBStatus(data.connected, data.playerCount);
+
+                // 顺带拉一次统计（空关键词只回统计、不回名单），让身高分布图一开始就有数据
+                if (data.connected) {
+                    try {
+                        const s = await apiFetch('/api/search?query=');
+                        if (s.ok) {
+                            const sd = await s.json();
+                            if (sd.success) updateStats(sd.stats);
+                        }
+                    } catch (e) { /* 统计失败不影响主流程 */ }
+                }
+            } catch (error) {
+                console.error('检查数据库连接失败:', error);
+                showDBStatus(false);
+
+                // 用 file:// 打开时，浏览器可能直接拦掉对 127.0.0.1 的请求。
+                // 服务既然在跑，就自动换成服务地址打开，等同源后再请求。
+                if (location.protocol === 'file:') {
+                    let switched = false;
+                    try { switched = sessionStorage.getItem('ot_switched') === '1'; } catch (e) { }
+                    if (!switched) {
+                        try { sessionStorage.setItem('ot_switched', '1'); } catch (e) { }
+                        const viaServer = 'http://127.0.0.1:3000/Name.html' + (ACCESS_TOKEN ? '?token=' + encodeURIComponent(ACCESS_TOKEN) : '');
+                        location.replace(viaServer);
+                    }
+                }
+            }
+        }
+        
+        // 初始化应用
+        async function initApp() {
+            // 不自动拉取全员名单，必须由用户主动检索，避免批量导出玩家信息
+            resultsContainer.innerHTML = `
+                <div class="no-results">
+                    <i class="fas fa-magnifying-glass"></i>
+                    <h3>请输入姓名开始检索</h3>
+                    <p>支持按姓氏、名字或完整姓名查询，如「John」或「John Doe」。</p>
+                </div>
+            `;
+            await checkDatabaseConnection();
+            await fetchSamplePlayers();
+        }
+        
+        // 事件监听器
+        searchBtn.addEventListener('click', () => {
+            if (searchInput.value.trim()) {
+                searchPlayers(searchInput.value);
+            }
+        });
+        
+        searchInput.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter' && searchInput.value.trim()) {
+                searchPlayers(searchInput.value);
+            }
+        });
+        
+        // 初始化
+        initApp();
+    </script>
+    <script>
+        // 调试职业数据
+        console.log('玩家数据调试:', window.players || '未加载玩家数据');
+    </script>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

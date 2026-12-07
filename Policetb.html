@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旧厂街 - 警情通报</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="旧厂街警情通报生成器，可在线编辑并导出为图片。">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        }
+
+        body {
+            background-color: #f5f8fa;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+                /* Logo容器样式 - 左上角圆形Logo+光效 */
+        .logo-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 25px rgba(100, 181, 246, 0.6);
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+        /* Logo光效 hover 增强 */
+        .logo-container:hover {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 35px rgba(100, 181, 246, 0.8);
+            transform: scale(1.05);
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 底部版权信息样式 */
+        .copyright {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            background-color: #f5f5f5;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+
+        /* 链接样式 - 浅蓝色、无下划线、选中/hover更浅 */
+        .copyright a {
+            color: #87CEEB; /* 浅蓝色 */
+            text-decoration: none; /* 去掉下划线 */
+            transition: color 0.3s ease;
+        }
+
+        .copyright a:hover,
+        .copyright a:focus,
+        .copyright a:active {
+            color: #B0E2FF; /* 更浅的蓝色 */
+            outline: none;
+        }
+
+        /* 主题色定义 - 天蓝色系 */
+        :root {
+            --primary-color: #1E90FF;        /* 天蓝色主色 */
+            --primary-light: #87CEFA;       /* 浅天蓝 */
+            --primary-dark: #0066CC;        /* 深天蓝 */
+            --text-color: #333333;          /* 主要文字色 */
+            --text-light: #666666;          /* 次要文字色 */
+            --border-color: #E0E0E0;        /* 边框色 */
+            --white-color: #FFFFFF;         /* 白色 */
+        }
+
+        /* 操作按钮区域 */
+        .controls {
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white-color);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background-color: var(--white-color);
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #f0f8ff;
+        }
+
+        /* 警情通报主体 */
+        .notice-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: var(--white-color);
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        /* 头部区域 */
+        .notice-header {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            color: var(--white-color);
+            padding: 25px 30px;
+            text-align: center;
+        }
+
+        .notice-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .notice-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* 内容区域 */
+        .notice-content {
+            padding: 30px;
+        }
+
+        .notice-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .info-item {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .info-item span {
+            color: var(--text-color);
+            font-weight: 500;
+        }
+
+        .notice-text {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text-color);
+            white-space: pre-line;
+            min-height: 300px;
+        }
+
+        /* 底部区域 */
+        .notice-footer {
+            padding: 20px 30px;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .footer-left {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .footer-right {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--primary-dark);
+        }
+
+        /* 编辑状态样式 - 重点修复：区分普通区域和蓝色背景区域的编辑样式 */
+        [contenteditable="true"] {
+            outline: 2px dashed var(--primary-light);
+            padding: 5px;
+            border-radius: 4px;
+        }
+
+        [contenteditable="true"]:focus {
+            outline: 2px solid var(--primary-color);
+        }
+
+        /* 蓝色背景区域的编辑样式（修复文字看不见的问题） */
+        .notice-header [contenteditable="true"] {
+            color: var(--white-color) !important; /* 强制白色文字 */
+            background-color: rgba(255, 255, 255, 0.1) !important; /* 浅白色背景增强对比度 */
+        }
+
+        .notice-header [contenteditable="true"]:focus {
+            background-color: rgba(255, 255, 255, 0.2) !important;
+        }
+
+        /* 普通区域的编辑样式 */
+        .notice-content [contenteditable="true"],
+        .notice-footer [contenteditable="true"] {
+            background-color: #f8fcff;
+        }
+
+        /* 响应式适配 */
+        @media (max-width: 768px) {
+            .notice-title {
+                font-size: 24px;
+            }
+            
+            .notice-content {
+                padding: 20px;
+            }
+            
+            .notice-info {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <div class="logo-container" onclick="window.location.href='choose.html'">
+        <img src="logo2.gif" alt="Logo" class="logo-img">
+    </div>
+
+    <!--版权-->
+    <div class="copyright">
+        版权所有 | © <span id="current-year"></span> Old-Town旧厂街运营团队<br>
+        本站由 <a href="https://qm.qq.com/q/mVQ9eh0jGU" target="_blank" rel="noopener noreferrer">梦回游戏社区</a> 提供技术服务
+    </div>
+    <!-- 操作按钮 -->
+    <div class="controls">
+        <button class="btn btn-primary" id="editBtn">开始编辑</button>
+        <button class="btn btn-secondary" id="saveBtn">保存为图片</button>
+        <button class="btn btn-secondary" id="resetBtn">恢复默认</button>
+    </div>
+
+    <!-- 警情通报模板 -->
+    <div class="notice-container" id="noticeCard">
+        <div class="notice-header">
+            <div class="notice-title" id="title">旧厂街警情通报</div>
+            <div class="notice-subtitle" id="subtitle">JIUCHANG STREET POLICE NOTICE</div>
+        </div>
+        
+        <div class="notice-content">
+            <div class="notice-info">
+                <div class="info-item">编号：<span id="noticeId">JCJ-20260219001</span></div>
+                <div class="info-item">发布时间：<span id="publishTime">2026年02月19日</span></div>
+            </div>
+            
+            <div class="notice-text" id="mainContent">
+关于旧厂街XX区域相关警情的通报
+
+2026年X月X日X时X分，我单位接群众报警称，旧厂街XX路段发生XX事件。接警后，我单位立即组织警力赶赴现场处置。
+
+经初步调查，该事件系XX原因引发，目前相关情况正在进一步调查中。截至通报发布时，现场已恢复正常秩序，无人员伤亡报告。
+
+警方提醒：请广大市民不信谣、不传谣，相关情况以官方通报为准。如发现相关线索，请及时与我单位联系。
+
+特此通报。
+            </div>
+        </div>
+        
+        <div class="notice-footer">
+            <div class="footer-left" id="deptName">旧厂街警署</div>
+            <div class="footer-right" id="date">2026年02月19日</div>
+        </div>
+    </div>
+
+    <script>
+        // 获取DOM元素
+        const editBtn = document.getElementById('editBtn');
+        const saveBtn = document.getElementById('saveBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const noticeCard = document.getElementById('noticeCard');
+        
+        // 可编辑元素列表
+        const editableElements = [
+            'title', 'subtitle', 'noticeId', 'publishTime', 
+            'mainContent', 'deptName', 'date'
+        ];
+
+        // 工具函数：获取当前日期，格式为YYYY年MM月DD日
+        function getCurrentDate() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0'); // 月份从0开始，补0
+            const day = String(now.getDate()).padStart(2, '0'); // 补0
+            return `${year}年${month}月${day}日`;
+        }
+
+        // 工具函数：生成带当前日期的通报编号
+        function generateNoticeId() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            const random = String(Math.floor(Math.random() * 1000)).padStart(3, '0'); // 随机3位数
+            return `JCJ-${year}${month}${day}${random}`;
+        }
+        
+        // 初始化默认内容（使用当前日期）
+        const defaultContent = {
+            'title': '旧厂街警情通报',
+            'subtitle': 'OLD-TOWN POLICE NOTICE',
+            'noticeId': generateNoticeId(),
+            'publishTime': getCurrentDate(),
+            'mainContent': `关于旧厂街XX区域相关警情的通报
+
+${getCurrentDate().replace('X', '年').replace('X', '月').replace('日', 'X时X分')}，我单位接群众报警称，旧厂街XX路段发生XX事件。接警后，我单位立即组织警力赶赴现场处置。
+
+经初步调查，该事件系XX原因引发，目前相关情况正在进一步调查中。截至通报发布时，现场已恢复正常秩序，无人员伤亡报告。
+
+警方提醒：请广大市民不信谣、不传谣，相关情况以官方通报为准。如发现相关线索，请及时与我单位联系。
+
+特此通报。`,
+            'deptName': '旧厂街警署',
+            'date': getCurrentDate()
+        };
+
+        // 初始化页面内容为当前日期
+        editableElements.forEach(id => {
+            document.getElementById(id).innerHTML = defaultContent[id];
+        });
+        
+        // 编辑状态切换
+        let isEditing = false;
+        editBtn.addEventListener('click', () => {
+            isEditing = !isEditing;
+            editableElements.forEach(id => {
+                const element = document.getElementById(id);
+                element.contentEditable = isEditing;
+                if (isEditing) {
+                    editBtn.textContent = '完成编辑';
+                    editBtn.style.backgroundColor = '#dc3545';
+                } else {
+                    editBtn.textContent = '开始编辑';
+                    editBtn.style.backgroundColor = '';
+                }
+            });
+        });
+        
+        // 保存为图片功能
+        saveBtn.addEventListener('click', async () => {
+            if (isEditing) {
+                alert('请先完成编辑后再保存图片！');
+                return;
+            }
+            
+            // 禁用按钮防止重复点击
+            saveBtn.disabled = true;
+            saveBtn.textContent = '正在生成图片...';
+            
+            try {
+                // 使用html2canvas将HTML转为canvas
+                const canvas = await html2canvas(noticeCard, {
+                    scale: 2, // 提高分辨率
+                    useCORS: true,
+                    logging: false
+                });
+                
+                // 将canvas转为图片并下载
+                const link = document.createElement('a');
+                link.download = `旧厂街警情通报_${new Date().getTime()}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                
+                // 恢复按钮状态
+                saveBtn.disabled = false;
+                saveBtn.textContent = '保存为图片';
+                alert('图片保存成功！');
+            } catch (error) {
+                console.error('生成图片失败：', error);
+                saveBtn.disabled = false;
+                saveBtn.textContent = '保存为图片';
+                alert('图片保存失败，请重试！');
+            }
+        });
+        
+        // 恢复默认内容
+        resetBtn.addEventListener('click', () => {
+            if (confirm('确定要恢复默认模板内容吗？当前编辑的内容将会丢失。')) {
+                editableElements.forEach(id => {
+                    document.getElementById(id).innerHTML = defaultContent[id];
+                    document.getElementById(id).contentEditable = false;
+                });
+                isEditing = false;
+                editBtn.textContent = '开始编辑';
+                editBtn.style.backgroundColor = '';
+            }
+        });
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

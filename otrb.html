@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旧厂街时报 - 多版式多分页模板</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="旧厂街时报排版模板，支持多版式与多分页，可导出为图片。">
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SimHei', 'Microsoft YaHei', sans-serif;
+            background-color: #f5f5f5;
+            padding: 50px;
+            line-height: 1.6;
+        }
+               /* Logo容器样式 - 左上角圆形Logo+光效 */
+        .logo-container {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 25px rgba(100, 181, 246, 0.6);
+            transition: all 0.3s ease;
+            z-index: 9999;
+        }
+
+        /* Logo光效 hover 增强 */
+        .logo-container:hover {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 1), 0 0 35px rgba(100, 181, 246, 0.8);
+            transform: scale(1.05);
+        }
+
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* 底部版权信息样式 */
+        .copyright {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 15px 0;
+            background-color: #f5f5f5;
+            text-align: center;
+            font-size: 14px;
+            color: #666;
+            border-top: 1px solid #eee;
+        }
+
+        /* 链接样式 - 浅蓝色、无下划线、选中/hover更浅 */
+        .copyright a {
+            color: #87CEEB; /* 浅蓝色 */
+            text-decoration: none; /* 去掉下划线 */
+            transition: color 0.3s ease;
+        }
+
+        .copyright a:hover,
+        .copyright a:focus,
+        .copyright a:active {
+            color: #B0E2FF; /* 更浅的蓝色 */
+            outline: none;
+        }
+
+        /* 示例内容（您原有两个元素的占位） */
+        .content-box {
+            width: 80%;
+            margin: 100px auto 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+
+        /* 顶部操作区 */
+        .top-controls {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            align-items: center;
+            justify-content: space-between;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* 版式切换区 */
+        .layout-switcher {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .layout-switcher label {
+            font-weight: bold;
+            margin-right: 10px;
+            color: #333;
+        }
+
+        .layout-btn {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .layout-btn.active {
+            background-color: #2c7be5;
+            color: white;
+            border-color: #2c7be5;
+        }
+
+        .layout-btn:hover:not(.active) {
+            border-color: #2c7be5;
+            color: #2c7be5;
+        }
+
+        /* 分页控制区 */
+        .page-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-btn {
+            padding: 8px 16px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-add {
+            background-color: #28a745;
+            color: white;
+            border-color: #28a745;
+        }
+
+        .btn-add:hover {
+            background-color: #218838;
+        }
+
+        .btn-remove {
+            background-color: #dc3545;
+            color: white;
+            border-color: #dc3545;
+        }
+
+        .btn-remove:hover {
+            background-color: #c82333;
+        }
+
+        .page-indicator {
+            font-weight: bold;
+            color: #333;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        /* 操作按钮区 */
+        .controls {
+            max-width: 1200px;
+            margin: 0 auto 20px;
+            text-align: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-save {
+            background-color: #2c7be5;
+            color: white;
+        }
+
+        .btn-save:hover {
+            background-color: #1967d2;
+        }
+
+        .btn-reset {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-reset:hover {
+            background-color: #5a6268;
+        }
+
+        /* 报纸容器 - 基础样式 */
+        .newspaper-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .newspaper-page {
+            max-width: 1200px;
+            min-height: 1400px;
+            margin: 0 auto 30px;
+            background-color: #fff;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+            display: none; /* 默认隐藏 */
+            opacity: 0; /* 透明度为0，避免闪烁 */
+        }
+
+        .newspaper-page.active {
+            display: block;
+            opacity: 1;
+        }
+
+        /* 页码显示 */
+        .page-number {
+            position: absolute;
+            bottom: 20px;
+            right: 40px;
+            font-size: 14px;
+            color: #888;
+        }
+
+        /* 报纸头版 - 第一页样式（完整标题） */
+        .newspaper-header.main {
+            text-align: center;
+            border-bottom: 3px double #333;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .main .newspaper-title {
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 8px;
+            color: #222;
+            margin-bottom: 10px;
+        }
+
+        .main .newspaper-subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .main .newspaper-date {
+            font-size: 14px;
+            color: #888;
+            text-align: right;
+        }
+
+        /* 报纸页眉 - 分页样式（简约页眉） */
+        .newspaper-header.secondary {
+            text-align: right;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+        }
+
+        .secondary .newspaper-title {
+            display: none; /* 隐藏大标题 */
+        }
+
+        .secondary .newspaper-subtitle {
+            display: none; /* 隐藏副标题 */
+        }
+
+        .secondary .newspaper-date {
+            font-size: 14px;
+            color: #888;
+            text-align: right;
+            font-weight: normal;
+        }
+
+        /* 可编辑区域通用样式 */
+        [contenteditable="true"] {
+            outline: 2px dashed transparent;
+            transition: outline 0.2s ease;
+        }
+
+        [contenteditable="true"]:hover {
+            outline: 2px dashed #2c7be5;
+        }
+
+        [contenteditable="true"]:focus {
+            outline: 2px solid #2c7be5;
+            background-color: #f8f9fa;
+        }
+
+        /* -------------------------- */
+        /* 版式1：经典单图版（默认） */
+        /* -------------------------- */
+        .layout-1 .newspaper-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        .layout-1 .main-article {
+            border-right: 1px solid #eee;
+            padding-right: 30px;
+        }
+
+        .layout-1 .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* -------------------------- */
+        /* 版式2：无图片纯文字版 */
+        /* -------------------------- */
+        .layout-2 .newspaper-content {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 30px;
+        }
+
+        .layout-2 .main-article {
+            border-right: 1px solid #eee;
+            padding-right: 30px;
+        }
+
+        .layout-2 .image-container {
+            display: none; /* 隐藏图片区域 */
+        }
+
+        .layout-2 .article-content {
+            line-height: 1.8;
+            font-size: 17px;
+        }
+
+        .layout-2 .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        /* -------------------------- */
+        /* 版式3：多图分栏版 */
+        /* -------------------------- */
+        .layout-3 .newspaper-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .layout-3 .main-article {
+            border-right: none;
+            padding-right: 0;
+        }
+
+        .layout-3 .multi-image-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 0;
+        }
+
+        .layout-3 .single-image-container {
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .layout-3 .sidebar {
+            display: grid;
+            grid-template-rows: 1fr 1fr;
+            gap: 25px;
+        }
+
+        /* -------------------------- */
+        /* 版式4：简约宽版 */
+        /* -------------------------- */
+        .layout-4 .newspaper-content {
+            display: block;
+        }
+
+        .layout-4 .main-article {
+            border-right: none;
+            padding-right: 0;
+            margin-bottom: 40px;
+        }
+
+        .layout-4 .wide-image-container {
+            margin: 25px 0;
+            text-align: center;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .layout-4 .wide-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .layout-4 .sidebar-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .layout-4 .sidebar-section {
+            height: 100%;
+        }
+
+        /* -------------------------- */
+        /* 通用内容样式 */
+        /* -------------------------- */
+        .article-title {
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #222;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 10px;
+        }
+
+        .article-author {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+
+        .article-content {
+            font-size: 16px;
+            text-indent: 2em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .sidebar-section {
+            border: 1px solid #eee;
+            padding: 20px;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        .sidebar-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #444;
+            border-bottom: 1px dashed #ddd;
+            padding-bottom: 8px;
+        }
+
+        .sidebar-content {
+            font-size: 14px;
+            color: #555;
+        }
+
+        /* 图片区域通用样式 */
+        .image-container {
+            text-align: center;
+            margin: 25px 0;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .newspaper-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .image-caption {
+            font-size: 14px;
+            color: #777;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .upload-tip {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-size: 14px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none; /* 关键修复：让提示文字不阻挡点击 */
+        }
+
+        .image-container:hover .upload-tip,
+        .single-image-container:hover .upload-tip,
+        .wide-image-container:hover .upload-tip {
+            opacity: 1;
+        }
+
+        /* 隐藏的文件输入框 */
+        .image-upload {
+            display: none;
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .top-controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .layout-1 .newspaper-content,
+            .layout-2 .newspaper-content,
+            .layout-3 .newspaper-content {
+                grid-template-columns: 1fr;
+            }
+
+            .layout-4 .sidebar-container {
+                grid-template-columns: 1fr;
+            }
+
+            .layout-3 .multi-image-container {
+                grid-template-columns: 1fr;
+            }
+
+            .layout-1 .main-article,
+            .layout-2 .main-article {
+                border-right: none;
+                padding-right: 0;
+                border-bottom: 1px solid #eee;
+                padding-bottom: 30px;
+            }
+
+            .main .newspaper-title {
+                font-size: 32px;
+                letter-spacing: 4px;
+            }
+        }
+    </style>
+  <link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+    <div class="logo-container" onclick="window.location.href='choose.html'">
+        <img src="logo2.gif" alt="Logo" class="logo-img">
+    </div>
+
+    <!-- 底部版权信息 - 实时年份自动更新 -->
+    <div class="copyright">
+        版权所有 | © <span id="current-year"></span> Old-Town旧厂街运营团队<br>
+        本站由 <a href="https://qm.qq.com/q/mVQ9eh0jGU" target="_blank" rel="noopener noreferrer">梦回游戏社区</a> 提供技术服务
+    </div>
+
+    <!-- 顶部操作区（版式切换+分页控制） -->
+    <div class="top-controls">
+        <!-- 版式切换区 -->
+        <div class="layout-switcher">
+            <label>选择版式：</label>
+            <button class="layout-btn active" data-layout="1">经典单图版</button>
+            <button class="layout-btn" data-layout="2">无图片纯文字版</button>
+            <button class="layout-btn" data-layout="3">多图分栏版</button>
+            <button class="layout-btn" data-layout="4">简约宽版</button>
+        </div>
+
+        <!-- 分页控制区 -->
+        <div class="page-controls">
+            <button class="page-btn btn-prev" id="prevPageBtn">上一页</button>
+            <span class="page-indicator" id="pageIndicator">第 1 页 / 共 1 页</span>
+            <button class="page-btn btn-next" id="nextPageBtn">下一页</button>
+            <button class="page-btn btn-add" id="addPageBtn">+ 新增页面</button>
+            <button class="page-btn btn-remove" id="removePageBtn">- 删除当前页</button>
+        </div>
+    </div>
+
+    <!-- 操作按钮区 -->
+    <div class="controls">
+        <button class="btn btn-save" id="saveBtn">保存当前页为图片</button>
+        <button class="btn btn-save-all" id="saveAllBtn">保存所有页为图片</button>
+        <button class="btn btn-reset" id="resetBtn">重置所有内容</button>
+    </div>
+
+    <!-- 隐藏的文件上传输入框 -->
+    <input type="file" class="image-upload" accept="image/*" />
+
+    <!-- 报纸容器 -->
+    <div class="newspaper-container" id="newspaperContainer">
+        <!-- 第1页（初始页面 - 主标题版） -->
+        <div class="newspaper-page layout-1 active" data-page="1">
+            <!-- 报纸头版 - 完整标题 -->
+            <div class="newspaper-header main">
+                <h1 class="newspaper-title" contenteditable="true">旧厂街时报</h1>
+                <div class="newspaper-subtitle" contenteditable="true">记录旧厂街的每一个精彩瞬间</div>
+                <div class="newspaper-date" contenteditable="true">2026年2月19日 星期四 第123期</div>
+            </div>
+
+            <!-- 主要内容 -->
+            <div class="newspaper-content">
+                <!-- 主文章区 -->
+                <div class="main-article">
+                    <h2 class="article-title" contenteditable="true">旧厂街焕新升级 打造特色文化街区</h2>
+                    <div class="article-author" contenteditable="true">本报记者 | 高启强</div>
+                    
+                    <!-- 单图片区域（版式1） -->
+                    <div class="image-container" data-upload-target="mainImage1">
+                        <img src="https://picsum.photos/800/400?random=1" alt="旧厂街风貌" class="newspaper-image" id="mainImage1_1">
+                        <div class="upload-tip">点击上传图片 (≤3M)</div>
+                        <div class="image-caption" contenteditable="true">旧厂街标志性建筑 - 充满烟火气的老街巷</div>
+                    </div>
+
+                    <!-- 多图片区域（版式3） -->
+                    <div class="multi-image-container" style="display: none;">
+                        <div class="single-image-container" data-upload-target="mainImage2">
+                            <img src="https://picsum.photos/400/300?random=2" alt="旧厂街风貌1" class="newspaper-image" id="mainImage2_1">
+                            <div class="upload-tip">点击上传图片 (≤3M)</div>
+                            <div class="image-caption" contenteditable="true">旧厂街美食区 - 烟火气十足</div>
+                        </div>
+                        <div class="single-image-container" data-upload-target="mainImage3">
+                            <img src="https://picsum.photos/400/300?random=3" alt="旧厂街风貌2" class="newspaper-image" id="mainImage3_1">
+                            <div class="upload-tip">点击上传图片 (≤3M)</div>
+                            <div class="image-caption" contenteditable="true">旧厂街文创市集 - 焕发新活力</div>
+                        </div>
+                    </div>
+
+                    <!-- 宽图片区域（版式4） -->
+                    <div class="wide-image-container" style="display: none;" data-upload-target="wideImage">
+                        <img src="https://picsum.photos/1000/400?random=4" alt="旧厂街全景" class="wide-image" id="wideImage_1">
+                        <div class="upload-tip">点击上传图片 (≤3M)</div>
+                        <div class="image-caption" contenteditable="true">旧厂街全景 - 传统与现代的融合</div>
+                    </div>
+
+                    <p class="article-content" contenteditable="true">
+                        近年来，旧厂街在保留原有历史风貌的基础上，进行了全方位的升级改造。街区不仅保留了传统的市井文化，还融入了现代商业元素，成为了城市文化新地标。
+                    </p>
+                    <p class="article-content" contenteditable="true">
+                        据了解，本次改造工程历时一年，总投资超过千万，重点打造了特色小吃区、非遗文化展示区、文创产品市集等多个功能区域。改造后的旧厂街既保留了老城区的烟火气息，又满足了现代市民的消费需求。
+                    </p>
+                    <p class="article-content" contenteditable="true">
+                        居民们纷纷表示，改造后的旧厂街环境更好了，人气也更旺了，既保留了老味道，又有了新活力。未来，街道办还将继续举办各类文化活动，进一步提升旧厂街的文化影响力和知名度。
+                    </p>
+                </div>
+
+                <!-- 侧边栏（版式1/2） -->
+                <div class="sidebar" style="display: flex;">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title" contenteditable="true">街区动态</h3>
+                        <ul class="sidebar-content" contenteditable="true">
+                            <li>• 3月1日 将举办旧厂街美食文化节</li>
+                            <li>• 便民服务中心新增老年人免费体检项目</li>
+                            <li>• 老街图书馆新增千册地方文献书籍</li>
+                            <li>• 社区志愿者招募活动正在进行中</li>
+                        </ul>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title" contenteditable="true">人物专访</h3>
+                        <p class="sidebar-content" contenteditable="true">
+                            "在这里生活了一辈子，看着老街一天天变好，打心底里高兴。" —— 旧厂街老居民 陈阿婆
+                        </p>
+                    </div>
+
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title" contenteditable="true">历史沿革</h3>
+                        <p class="sidebar-content" contenteditable="true">
+                            旧厂街始建于上世纪50年代，最初是工业区配套的生活街区，历经70余年的发展，已成为承载城市记忆的重要地标。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 侧边栏（版式3） -->
+                <div class="sidebar" style="display: none; grid-template-rows: 1fr 1fr;">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title" contenteditable="true">数据看变化</h3>
+                        <p class="sidebar-content" contenteditable="true">
+                            改造后客流量提升85%<br>
+                            商户数量增加42家<br>
+                            居民满意度达96%<br>
+                            年文化活动超50场
+                        </p>
+                    </div>
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title" contenteditable="true">未来规划</h3>
+                        <p class="sidebar-content" contenteditable="true">
+                            计划引入更多非遗项目，打造沉浸式文化体验区，建设旧厂街历史陈列馆，让老街的故事被更多人知晓。
+                        </p>
+                    </div>
+                </div>
+
+                <!-- 侧边栏容器（版式4） -->
+                <div class="sidebar-container" style="display: none; grid-template-columns: repeat(3, 1fr); gap: 20px;">
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title" contenteditable="true">街区动态</h3>
+                        <ul class="sidebar-content" contenteditable="true">
+                            <li>• 3月1日 美食文化节</li>
+                            <li>• 3月15日 非遗展示</li>
+                            <li>• 4月5日 清明游园会</li>
+                        </ul>
+                    </div>
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title" contenteditable="true">人物专访</h3>
+                        <p class="sidebar-content" contenteditable="true">
+                            "老街新貌，日子更有盼头了！" —— 商户 张老板
+                        </p>
+                    </div>
+                    <div class="sidebar-section">
+                        <h3 class="sidebar-title" contenteditable="true">历史沿革</h3>
+                        <p class="sidebar-content" contenteditable="true">
+                            1958年建厂配套街区 → 1990年转型商贸区 → 2025年文化升级
+                        </p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 页码显示 -->
+            <div class="page-number">第 1 页</div>
+        </div>
+    </div>
+
+    <script>
+        // 全局变量
+        let currentPage = 1;
+        let totalPages = 1;
+        const imageUpload = document.querySelector('.image-upload');
+        
+        // 1. 初始化函数
+        function init() {
+            // 初始化图片上传功能
+            setupImageUploads();
+            // 初始化分页控制
+            updatePageIndicator();
+            // 初始化版式切换
+            initLayoutSwitch();
+        }
+
+        // 2. 版式切换功能
+        function initLayoutSwitch() {
+            const layoutBtns = document.querySelectorAll('.layout-btn');
+            
+            layoutBtns.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // 移除所有激活状态
+                    layoutBtns.forEach(b => b.classList.remove('active'));
+                    // 添加当前激活状态
+                    this.classList.add('active');
+                    
+                    // 获取版式编号
+                    const layoutNum = this.dataset.layout;
+                    
+                    // 为当前页面设置版式
+                    const currentPageEl = document.querySelector(`.newspaper-page[data-page="${currentPage}"]`);
+                    if (currentPageEl) {
+                        // 重置所有版式类名
+                        currentPageEl.className = 'newspaper-page active';
+                        // 添加当前版式类名
+                        currentPageEl.classList.add(`layout-${layoutNum}`);
+                        
+                        // 获取内容区域
+                        const contentEl = currentPageEl.querySelector('.newspaper-content');
+                        const mainArticle = contentEl.querySelector('.main-article');
+                        
+                        // 重置所有图片区域和侧边栏的显示状态
+                        const imageContainer1 = mainArticle.querySelector('.image-container');
+                        const multiImageContainer = mainArticle.querySelector('.multi-image-container');
+                        const wideImageContainer = mainArticle.querySelector('.wide-image-container');
+                        const sidebar1 = contentEl.querySelectorAll('.sidebar')[0];
+                        const sidebar2 = contentEl.querySelectorAll('.sidebar')[1];
+                        const sidebarContainer = contentEl.querySelector('.sidebar-container');
+                        
+                        if (imageContainer1) imageContainer1.style.display = 'none';
+                        if (multiImageContainer) multiImageContainer.style.display = 'none';
+                        if (wideImageContainer) wideImageContainer.style.display = 'none';
+                        if (sidebar1) sidebar1.style.display = 'none';
+                        if (sidebar2) sidebar2.style.display = 'none';
+                        if (sidebarContainer) sidebarContainer.style.display = 'none';
+                        
+                        // 根据不同版式显示对应区域
+                        switch(layoutNum) {
+                            case '1': // 经典单图版
+                                if (imageContainer1) imageContainer1.style.display = 'block';
+                                if (sidebar1) sidebar1.style.display = 'flex';
+                                break;
+                            case '2': // 无图片纯文字版
+                                if (sidebar1) sidebar1.style.display = 'flex';
+                                break;
+                            case '3': // 多图分栏版
+                                if (multiImageContainer) multiImageContainer.style.display = 'grid';
+                                if (sidebar2) sidebar2.style.display = 'grid';
+                                break;
+                            case '4': // 简约宽版
+                                if (wideImageContainer) wideImageContainer.style.display = 'block';
+                                if (sidebarContainer) sidebarContainer.style.display = 'grid';
+                                break;
+                        }
+                    }
+                });
+            });
+        }
+
+        // 3. 分页控制功能
+        // 更新页码显示
+        function updatePageIndicator() {
+            document.getElementById('pageIndicator').textContent = `第 ${currentPage} 页 / 共 ${totalPages} 页`;
+            
+            // 禁用/启用分页按钮
+            document.getElementById('prevPageBtn').disabled = currentPage === 1;
+            document.getElementById('nextPageBtn').disabled = currentPage === totalPages;
+            document.getElementById('removePageBtn').disabled = totalPages === 1;
+            
+            // 更新按钮样式
+            if (currentPage === 1) {
+                document.getElementById('prevPageBtn').style.opacity = '0.5';
+                document.getElementById('prevPageBtn').style.cursor = 'not-allowed';
+            } else {
+                document.getElementById('prevPageBtn').style.opacity = '1';
+                document.getElementById('prevPageBtn').style.cursor = 'pointer';
+            }
+            
+            if (currentPage === totalPages) {
+                document.getElementById('nextPageBtn').style.opacity = '0.5';
+                document.getElementById('nextPageBtn').style.cursor = 'not-allowed';
+            } else {
+                document.getElementById('nextPageBtn').style.opacity = '1';
+                document.getElementById('nextPageBtn').style.cursor = 'pointer';
+            }
+            
+            if (totalPages === 1) {
+                document.getElementById('removePageBtn').style.opacity = '0.5';
+                document.getElementById('removePageBtn').style.cursor = 'not-allowed';
+            } else {
+                document.getElementById('removePageBtn').style.opacity = '1';
+                document.getElementById('removePageBtn').style.cursor = 'pointer';
+            }
+        }
+
+        // 上一页
+        document.getElementById('prevPageBtn').addEventListener('click', function() {
+            if (currentPage > 1) {
+                // 隐藏当前页
+                document.querySelector(`.newspaper-page[data-page="${currentPage}"]`).classList.remove('active');
+                // 显示上一页
+                currentPage--;
+                document.querySelector(`.newspaper-page[data-page="${currentPage}"]`).classList.add('active');
+                // 更新页码显示
+                updatePageIndicator();
+            }
+        });
+
+        // 下一页
+        document.getElementById('nextPageBtn').addEventListener('click', function() {
+            if (currentPage < totalPages) {
+                // 隐藏当前页
+                document.querySelector(`.newspaper-page[data-page="${currentPage}"]`).classList.remove('active');
+                // 显示下一页
+                currentPage++;
+                document.querySelector(`.newspaper-page[data-page="${currentPage}"]`).classList.add('active');
+                // 更新页码显示
+                updatePageIndicator();
+            }
+        });
+
+        // 新增页面（核心修复：分页使用简约页眉，隐藏大标题）
+        document.getElementById('addPageBtn').addEventListener('click', function() {
+            totalPages++;
+            currentPage = totalPages;
+            
+            // 获取第一页作为模板
+            const pageTemplate = document.querySelector(`.newspaper-page[data-page="1"]`);
+            // 克隆模板
+            const newPage = pageTemplate.cloneNode(true);
+            
+            // 更新新页面属性
+            newPage.dataset.page = totalPages;
+            newPage.classList.remove('active');
+            // 清空之前的激活状态
+            document.querySelectorAll('.newspaper-page').forEach(page => {
+                page.classList.remove('active');
+            });
+            // 激活新页面
+            newPage.classList.add('active');
+            
+            // 核心修复：将分页的页眉改为简约样式，隐藏大标题
+            const header = newPage.querySelector('.newspaper-header');
+            header.classList.remove('main');
+            header.classList.add('secondary');
+            
+            // 更新图片ID（避免重复）
+            const images = newPage.querySelectorAll('img');
+            images.forEach(img => {
+                const oldId = img.id;
+                if (oldId) {
+                    img.id = oldId.replace('_1', `_${totalPages}`);
+                }
+            });
+            
+            // 更新页码显示
+            newPage.querySelector('.page-number').textContent = `第 ${totalPages} 页`;
+            
+            // 添加到容器
+            document.getElementById('newspaperContainer').appendChild(newPage);
+            
+            // 重新初始化图片上传
+            setupImageUploads();
+            // 更新页码指示器
+            updatePageIndicator();
+            
+            // 提示
+            alert(`已新增第 ${totalPages} 页，可以开始编辑！`);
+        });
+
+        // 删除当前页
+        document.getElementById('removePageBtn').addEventListener('click', function() {
+            if (totalPages <= 1) return;
+            
+            if (confirm(`确定要删除第 ${currentPage} 页吗？`)) {
+                // 删除当前页元素
+                const pageToRemove = document.querySelector(`.newspaper-page[data-page="${currentPage}"]`);
+                pageToRemove.remove();
+                
+                // 更新页码
+                totalPages--;
+                
+                // 调整当前页
+                if (currentPage > totalPages) {
+                    currentPage = totalPages;
+                }
+                
+                // 激活新的当前页
+                document.querySelector(`.newspaper-page[data-page="${currentPage}"]`).classList.add('active');
+                
+                // 更新页码显示
+                updatePageIndicator();
+            }
+        });
+
+        // 4. 保存功能
+        // 保存当前页为图片
+        document.getElementById('saveBtn').addEventListener('click', function() {
+            const currentPageEl = document.querySelector(`.newspaper-page[data-page="${currentPage}"]`);
+            if (!currentPageEl) return;
+            
+            // 显示加载状态
+            this.textContent = '正在生成图片...';
+            this.disabled = true;
+
+            // 使用html2canvas将HTML转换为canvas
+            html2canvas(currentPageEl, {
+                scale: 2, // 提高分辨率
+                useCORS: true, // 允许跨域图片
+                logging: false,
+                allowTaint: true // 允许跨域图片
+            }).then(canvas => {
+                // 创建下载链接
+                const link = document.createElement('a');
+                link.download = `旧厂街时报_第${currentPage}页_${new Date().toLocaleString().replace(/[/:\s]/g, '-')}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+
+                // 恢复按钮状态
+                this.textContent = '保存当前页为图片';
+                this.disabled = false;
+                
+                alert(`第 ${currentPage} 页图片保存成功！`);
+            }).catch(error => {
+                console.error('生成图片失败:', error);
+                this.textContent = '保存当前页为图片';
+                this.disabled = false;
+                alert('图片保存失败，请重试！');
+            });
+        });
+
+        // 保存所有页为图片（核心修复：解决隐藏页面无法渲染的问题）
+        document.getElementById('saveAllBtn').addEventListener('click', async function() {
+            if (totalPages === 0) return;
+            
+            this.textContent = '正在生成所有图片...';
+            this.disabled = true;
+            
+            // 保存原始的当前页，用于最后恢复
+            const originalCurrentPage = currentPage;
+            let successCount = 0;
+            
+            try {
+                // 遍历所有页面
+                for (let i = 1; i <= totalPages; i++) {
+                    // 获取当前要保存的页面元素
+                    const pageEl = document.querySelector(`.newspaper-page[data-page="${i}"]`);
+                    if (!pageEl) continue;
+                    
+                    // 临时显示当前要保存的页面（关键修复）
+                    // 先隐藏所有页面
+                    document.querySelectorAll('.newspaper-page').forEach(page => {
+                        page.classList.remove('active');
+                        page.style.display = 'none';
+                        page.style.opacity = 0;
+                    });
+                    
+                    // 显示当前要保存的页面
+                    pageEl.style.display = 'block';
+                    pageEl.style.opacity = 1;
+                    pageEl.classList.add('active');
+                    
+                    // 等待DOM渲染完成（关键：必须等待页面显示后再渲染）
+                    await new Promise(resolve => setTimeout(resolve, 300));
+                    
+                    // 转换为canvas
+                    const canvas = await html2canvas(pageEl, {
+                        scale: 2, // 提高分辨率
+                        useCORS: true, // 允许跨域图片
+                        logging: false,
+                        allowTaint: true, // 允许跨域图片
+                        scrollX: 0,
+                        scrollY: 0,
+                        windowWidth: pageEl.offsetWidth,
+                        windowHeight: pageEl.offsetHeight
+                    });
+                    
+                    // 创建下载链接
+                    const link = document.createElement('a');
+                    link.download = `旧厂街时报_第${i}页_${new Date().toLocaleString().replace(/[/:\s]/g, '-')}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    
+                    successCount++;
+                    
+                    // 延迟一下，避免下载冲突
+                    await new Promise(resolve => setTimeout(resolve, 800));
+                }
+                
+                alert(`成功保存 ${successCount} 页图片（共 ${totalPages} 页）！`);
+            } catch (error) {
+                console.error('生成图片失败:', error);
+                alert(`保存过程中出现错误，已成功保存 ${successCount} 页图片！`);
+            } finally {
+                // 恢复原始的当前页显示状态
+                document.querySelectorAll('.newspaper-page').forEach(page => {
+                    page.classList.remove('active');
+                    page.style.display = 'none';
+                    page.style.opacity = 0;
+                });
+                const originalPage = document.querySelector(`.newspaper-page[data-page="${originalCurrentPage}"]`);
+                if (originalPage) {
+                    originalPage.style.display = 'block';
+                    originalPage.style.opacity = 1;
+                    originalPage.classList.add('active');
+                }
+                currentPage = originalCurrentPage;
+                
+                // 恢复按钮状态
+                this.textContent = '保存所有页为图片';
+                this.disabled = false;
+                // 更新页码指示器
+                updatePageIndicator();
+            }
+        });
+
+        // 重置内容功能
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            if (confirm('确定要重置所有编辑内容并恢复为初始状态吗？')) {
+                location.reload();
+            }
+        });
+
+        // 5. 图片上传功能（修复点击不灵敏问题）
+        function setupImageUploads() {
+            // 获取所有图片容器
+            const imageContainers = document.querySelectorAll('[data-upload-target]');
+            
+            imageContainers.forEach(container => {
+                // 移除之前的事件监听（避免重复绑定）
+                const newContainer = container.cloneNode(true);
+                container.parentNode.replaceChild(newContainer, container);
+                
+                // 重新绑定点击事件
+                newContainer.addEventListener('click', function() {
+                    // 直接触发文件选择
+                    imageUpload.click();
+                    
+                    // 保存当前要替换的图片ID
+                    const imgEl = this.querySelector('img');
+                    if (imgEl) {
+                        imageUpload.dataset.targetImgId = imgEl.id;
+                    }
+                });
+            });
+            
+            // 监听文件选择事件
+            imageUpload.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (!file) return;
+                
+                // 获取目标图片ID
+                const targetImgId = this.dataset.targetImgId;
+                if (!targetImgId) return;
+                
+                // 检查文件类型
+                const allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+                if (!allowedTypes.includes(file.type)) {
+                    alert('请上传有效的图片文件（JPG/PNG/GIF/WEBP）！');
+                    return;
+                }
+
+                // 检查文件大小（3MB）
+                const maxSize = 3 * 1024 * 1024;
+                if (file.size > maxSize) {
+                    alert(`图片大小不能超过3MB！当前文件大小：${(file.size / 1024 / 1024).toFixed(2)}MB`);
+                    return;
+                }
+
+                // 读取并显示图片
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const targetImg = document.getElementById(targetImgId);
+                    if (targetImg) {
+                        targetImg.src = event.target.result;
+                    }
+                };
+                reader.readAsDataURL(file);
+                
+                // 清空文件输入框
+                imageUpload.value = '';
+                delete imageUpload.dataset.targetImgId;
+            });
+        }
+
+        // 初始化
+        window.addEventListener('DOMContentLoaded', init);
+        document.getElementById('current-year').textContent = new Date().getFullYear();
+    </script>
+  <script src="assets/site.js" defer></script>
+</body>
+</html>

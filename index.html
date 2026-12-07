@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旧厂街 Old-Town｜FiveM 硬核角色扮演服务器官网</title>
+<meta name="description" content="旧厂街 Old-Town 是 FiveM 中文社区的老牌硬核角色扮演服务器：完善的警务与司法体系、市政法规、医疗急救、动态经济与 9 大职业。查看新手入门、服务器规则与三大厅入口，一键进入服务器。">
+<meta name="keywords" content="旧厂街,Old-Town,FiveM,角色扮演,RP服务器,FiveM私服,FiveM服务器,警匪,市政">
+<meta name="theme-color" content="#0b1114">
+<link rel="canonical" href="https://ot.xnlove.online/index.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="旧厂街 Old-Town">
+<meta property="og:title" content="旧厂街 Old-Town｜FiveM 硬核角色扮演服务器">
+<meta property="og:description" content="完善的警务司法体系、市政法规、医疗急救与动态经济，9 大职业自由选择。立即进入旧厂街，开启你的第二人生。">
+<meta property="og:image" content="logo2.gif">
+<meta property="og:url" content="https://ot.xnlove.online/index.html">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="apple-touch-icon" href="logo.png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "旧厂街 Old-Town",
+  "alternateName": "Old-Town FiveM",
+  "url": "https://ot.xnlove.online/",
+  "logo": "https://ot.xnlove.online/logo.png",
+  "foundingDate": "2020",
+  "description": "FiveM 中文社区硬核角色扮演服务器",
+  "sameAs": [
+    "https://space.bilibili.com/2058616427",
+    "https://v.douyin.com/qewzumiDaco/"
+  ]
+}
+</script>
+<style>
+  :root{
+    --primary:#ff4757;
+    --primary-2:#ff6b81;
+    --glow:rgba(255,71,87,.45);
+    --accent:#2ed573;
+    --blue:#3742fa;
+    --bg:#080d10;
+    --bg-2:#0e1519;
+    --panel:rgba(24,32,38,.72);
+    --line:rgba(255,255,255,.09);
+    --text:#eef2f5;
+    --muted:#95a3ae;
+    --radius:18px;
+    --max:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Segoe UI',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+    line-height:1.65;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  ::selection{background:var(--primary);color:#fff}
+
+  /* 背景 */
+  .bg{position:fixed;inset:0;z-index:-2;background:
+      radial-gradient(900px 500px at 12% -10%, rgba(255,71,87,.16), transparent 60%),
+      radial-gradient(800px 600px at 88% 8%, rgba(55,66,250,.12), transparent 60%),
+      linear-gradient(160deg,#070b0e,#0b1216 55%,#070b0e);
+  }
+  .bg::after{
+    content:"";position:absolute;inset:0;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(circle at 50% 30%,#000 30%,transparent 78%);
+  }
+  .container{max-width:var(--max);margin:0 auto;padding:0 22px}
+
+  /* 顶栏 */
+  header{
+    position:sticky;top:0;z-index:900;
+    background:rgba(8,13,16,.78);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+    transition:padding .25s ease,background .25s ease;
+  }
+  header.shrink{background:rgba(8,13,16,.94)}
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:18px;height:72px}
+  header.shrink .nav{height:62px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0}
+  .brand-logo{
+    width:42px;height:42px;border-radius:50%;overflow:hidden;
+    border:2px solid rgba(255,71,87,.85);
+    box-shadow:0 0 16px var(--glow);
+    background:#000;flex-shrink:0;
+  }
+  .brand-logo img{width:100%;height:100%;object-fit:contain}
+  .brand-text{font-weight:800;font-size:19px;letter-spacing:.02em}
+  .brand-text small{display:block;font-size:10px;font-weight:600;letter-spacing:.22em;color:var(--muted);line-height:1}
+
+  .menu{display:flex;align-items:center;gap:2px;list-style:none}
+  .menu a{
+    display:block;padding:9px 13px;border-radius:99px;
+    text-decoration:none;font-size:14.5px;font-weight:600;color:#cfd8de;
+    transition:.2s;white-space:nowrap;
+  }
+  .menu a:hover{background:rgba(255,255,255,.07);color:#fff}
+  .menu a.active{background:var(--primary);color:#fff;box-shadow:0 6px 18px rgba(255,71,87,.32)}
+  .menu .sep{width:1px;height:18px;background:var(--line);margin:0 8px}
+  .burger{
+    display:none;width:42px;height:42px;border-radius:12px;
+    border:1px solid var(--line);background:rgba(255,255,255,.04);
+    color:var(--text);font-size:17px;cursor:pointer;align-items:center;justify-content:center;
+  }
+  .burger:hover{color:var(--primary)}
+
+  /* Hero */
+  .hero{position:relative;padding:86px 0 70px;text-align:center;overflow:hidden}
+  .hero-logo{
+    width:158px;height:158px;margin:0 auto 30px;border-radius:50%;
+    overflow:hidden;border:3px solid var(--primary);
+    box-shadow:0 0 0 10px rgba(255,71,87,.06),0 0 46px var(--glow);
+    animation:float 5s ease-in-out infinite;
+    background:#000;
+  }
+  .hero-logo img{width:100%;height:100%;object-fit:cover}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+  .hero h1{
+    font-size:clamp(2.1rem,5.2vw,3.5rem);font-weight:900;letter-spacing:.01em;
+    line-height:1.2;margin-bottom:14px;
+  }
+  .hero h1 span{
+    background:linear-gradient(100deg,#fff 20%,var(--primary-2) 90%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .hero .lead{font-size:clamp(1rem,2.2vw,1.18rem);color:var(--muted);max-width:640px;margin:0 auto 34px}
+  .hero .lead b{color:#e8eef2;font-weight:600}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:44px}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:13px 26px;border-radius:99px;border:1px solid transparent;
+    font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;
+    transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
+  }
+  .btn i{font-size:14px}
+  .btn-primary{background:linear-gradient(135deg,var(--primary),#ff2f43);color:#fff;box-shadow:0 10px 26px rgba(255,47,67,.33)}
+  .btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 34px rgba(255,47,67,.42)}
+  .btn-ghost{background:rgba(255,255,255,.05);border-color:var(--line);color:#dbe3e9}
+  .btn-ghost:hover{background:rgba(255,255,255,.1);transform:translateY(-3px)}
+  .btn-line{border-color:rgba(255,71,87,.45);color:#ffd7db;background:rgba(255,71,87,.08)}
+  .btn-line:hover{background:rgba(255,71,87,.16);transform:translateY(-3px)}
+
+  .facts{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    max-width:820px;margin:0 auto;
+    border:1px solid var(--line);border-radius:16px;overflow:hidden;
+    background:var(--line);
+  }
+  .fact{background:#0b1216;padding:18px 12px}
+  .fact b{display:block;font-size:1.32rem;font-weight:800;color:#fff}
+  .fact span{font-size:12.5px;color:var(--muted);letter-spacing:.06em}
+
+  /* 通用区块 */
+  section{padding:74px 0}
+  .sec-head{text-align:center;margin-bottom:46px}
+  .kicker{
+    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.24em;
+    color:var(--primary);padding:5px 13px;border-radius:99px;
+    border:1px solid rgba(255,71,87,.28);background:rgba(255,71,87,.07);
+    margin-bottom:14px;
+  }
+  .sec-head h2{font-size:clamp(1.6rem,3.4vw,2.15rem);font-weight:800;letter-spacing:.01em}
+  .sec-head p{color:var(--muted);margin-top:10px;font-size:14.5px}
+
+  /* 三步进服 */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:step}
+  .step{
+    position:relative;padding:30px 24px 26px;
+    border:1px solid var(--line);border-radius:var(--radius);
+    background:linear-gradient(180deg,rgba(28,37,44,.75),rgba(15,21,25,.75));
+    counter-increment:step;transition:.25s;
+  }
+  .step:hover{transform:translateY(-5px);border-color:rgba(255,71,87,.35)}
+  .step::before{
+    content:counter(step,decimal-leading-zero);
+    position:absolute;top:16px;right:20px;
+    font-size:2.6rem;font-weight:900;line-height:1;
+    color:rgba(255,255,255,.05);
+  }
+  .step h3{font-size:1.06rem;margin-bottom:9px;display:flex;align-items:center;gap:9px}
+  .step h3 i{color:var(--primary);font-size:15px}
+  .step p{color:var(--muted);font-size:14px;margin-bottom:16px;min-height:66px}
+  .step .mini{
+    font-size:13px;font-weight:700;color:#ffd7db;text-decoration:none;
+    display:inline-flex;align-items:center;gap:7px;
+  }
+  .step .mini:hover{color:#fff}
+  .code{
+    display:block;margin-top:12px;padding:9px 12px;border-radius:9px;
+    background:#05090b;border:1px solid var(--line);
+    font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#9fe8b8;
+    word-break:break-all;
+  }
+
+  /* 系统卡片 */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{
+    position:relative;padding:28px 26px;border-radius:var(--radius);
+    border:1px solid var(--line);
+    background:linear-gradient(180deg,rgba(26,35,42,.7),rgba(13,19,23,.7));
+    overflow:hidden;transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease;
+    display:flex;flex-direction:column;
+  }
+  .card::before{
+    content:"";position:absolute;inset:0;opacity:0;transition:opacity .28s;
+    background:radial-gradient(420px 220px at 50% 0%,rgba(255,71,87,.16),transparent 70%);
+  }
+  .card:hover{transform:translateY(-6px);border-color:rgba(255,71,87,.38);box-shadow:0 18px 42px rgba(0,0,0,.45)}
+  .card:hover::before{opacity:1}
+  .card-ico{
+    position:relative;width:46px;height:46px;border-radius:13px;
+    display:flex;align-items:center;justify-content:center;
+    background:rgba(255,71,87,.12);border:1px solid rgba(255,71,87,.24);
+    color:var(--primary);font-size:18px;margin-bottom:17px;
+  }
+  .card h3{position:relative;font-size:1.08rem;margin-bottom:9px}
+  .card p{position:relative;color:var(--muted);font-size:14px;flex:1;margin-bottom:18px}
+  .card .go{
+    position:relative;font-size:13.5px;font-weight:700;color:#ffb3ba;
+    text-decoration:none;display:inline-flex;align-items:center;gap:8px;
+  }
+  .card .go i{transition:transform .2s}
+  .card .go:hover{color:#fff}
+  .card .go:hover i{transform:translateX(4px)}
+  .tag{
+    position:absolute;top:20px;right:20px;font-size:10.5px;font-weight:700;
+    letter-spacing:.1em;padding:3px 9px;border-radius:99px;
+    color:#8ee6ad;background:rgba(46,213,115,.1);border:1px solid rgba(46,213,115,.26);
+  }
+  .tag.mute{color:#9aa7b3;background:rgba(255,255,255,.04);border-color:var(--line)}
+
+  /* 动态 */
+  .feed{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:18px}
+  .post{
+    padding:24px;border-radius:var(--radius);border:1px solid var(--line);
+    background:rgba(15,21,25,.7);transition:.25s;display:flex;flex-direction:column;
+  }
+  .post:hover{border-color:rgba(255,71,87,.32);transform:translateY(-4px)}
+  .post .date{font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.06em}
+  .post h3{font-size:1.02rem;margin:9px 0 10px}
+  .post p{font-size:13.6px;color:var(--muted);flex:1;margin-bottom:14px}
+  .post a{font-size:13px;font-weight:700;color:#ffb3ba;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+  .post a:hover{color:#fff}
+
+  /* 招募条 */
+  .recruit{
+    display:flex;align-items:center;justify-content:space-between;gap:26px;
+    padding:34px 36px;border-radius:22px;
+    border:1px solid rgba(255,71,87,.26);
+    background:linear-gradient(115deg,rgba(255,71,87,.14),rgba(13,19,23,.85) 52%,rgba(55,66,250,.12));
+    flex-wrap:wrap;
+  }
+  .recruit h3{font-size:1.3rem;margin-bottom:7px}
+  .recruit p{color:var(--muted);font-size:14px;max-width:560px}
+  .recruit .cta{margin:0}
+
+  /* 关于 */
+  .about{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:start}
+  .about p{color:#b9c4cc;font-size:14.8px;margin-bottom:16px}
+  .about p b{color:#fff;font-weight:600}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .stat{
+    padding:22px;border-radius:14px;border:1px solid var(--line);
+    background:rgba(15,21,25,.7);
+  }
+  .stat b{display:block;font-size:1.6rem;font-weight:900;color:var(--primary);line-height:1.2}
+  .stat span{font-size:12.8px;color:var(--muted)}
+
+  /* 页脚 */
+  footer{border-top:1px solid var(--line);background:rgba(5,8,10,.85);padding:58px 0 26px;margin-top:40px}
+  .f-logo{width:64px;height:64px;border-radius:50%;overflow:hidden;border:2px solid rgba(255,71,87,.7);box-shadow:0 0 20px var(--glow);margin-bottom:16px;background:#000}
+  .f-logo img{width:100%;height:100%;object-fit:contain}
+  .f-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:38px}
+  .f-grid h4{font-size:13px;letter-spacing:.14em;color:var(--primary);margin-bottom:15px;font-weight:700}
+  .f-grid p{font-size:13.4px;color:#8b98a3;line-height:1.75}
+  .f-grid ul{list-style:none}
+  .f-grid li{margin-bottom:10px}
+  .f-grid a{
+    font-size:13.6px;color:#9aa7b3;text-decoration:none;
+    display:inline-flex;align-items:center;gap:9px;transition:.2s;
+  }
+  .f-grid a i{width:15px;font-size:12px;color:#6f7d89;transition:.2s}
+  .f-grid a:hover{color:#fff;transform:translateX(3px)}
+  .f-grid a:hover i{color:var(--primary)}
+  .copyright{
+    margin-top:40px;padding-top:22px;border-top:1px solid rgba(255,255,255,.05);
+    text-align:center;font-size:12.8px;color:#67737d;line-height:1.9;
+  }
+  .copyright a{color:#7f8d99;text-decoration:none}
+  .copyright a:hover{color:var(--primary)}
+
+  /* 滚动出现 */
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* 鼠标跟随光晕 + 背景微视差 */
+  .cursor-glow{
+    position:fixed;left:0;top:0;width:560px;height:560px;z-index:-1;
+    margin:-280px 0 0 -280px;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle, rgba(255,71,87,.30) 0%, rgba(255,71,87,.12) 38%, transparent 68%);
+    mix-blend-mode:screen;will-change:transform;opacity:0;
+    transition:opacity .5s ease;
+  }
+  .cursor-glow.on{opacity:1}
+  .bg::after{
+    transition:transform .5s cubic-bezier(.2,.8,.2,1);
+    transform:translate3d(var(--px,0px), var(--py,0px), 0);
+  }
+  @media (hover:none),(prefers-reduced-motion:reduce){
+    .cursor-glow{display:none}
+    .bg::after{transform:none!important}
+  }
+
+  /* 响应式 */
+  @media (max-width:1000px){
+    .grid-3,.feed{grid-template-columns:1fr 1fr}
+    .feed .post:first-child{grid-column:1/-1}
+    .about{grid-template-columns:1fr;gap:34px}
+    .f-grid{grid-template-columns:1fr 1fr;gap:30px}
+  }
+  @media (max-width:860px){
+    .burger{display:flex}
+    .menu{
+      position:absolute;top:100%;left:0;right:0;
+      flex-direction:column;align-items:stretch;gap:4px;
+      padding:14px 18px 20px;
+      background:rgba(8,13,16,.98);backdrop-filter:blur(18px);
+      border-bottom:1px solid var(--line);
+      max-height:0;overflow:hidden;padding-top:0;padding-bottom:0;
+      transition:max-height .32s ease,padding .32s ease;
+    }
+    .menu.open{max-height:78vh;overflow-y:auto;padding-top:14px;padding-bottom:20px}
+    .menu a{padding:12px 14px;border-radius:11px;font-size:15px}
+    .menu .sep{display:none}
+    .steps{grid-template-columns:1fr}
+    .step p{min-height:0}
+    .facts{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:620px){
+    .grid-3,.feed{grid-template-columns:1fr}
+    .feed .post:first-child{grid-column:auto}
+    .f-grid{grid-template-columns:1fr}
+    .hero{padding:56px 0 44px}
+    .hero-logo{width:124px;height:124px}
+    section{padding:56px 0}
+    .recruit{padding:26px 22px;text-align:center;justify-content:center}
+    .recruit .cta{justify-content:center;width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg" aria-hidden="true"></div>
+<div class="cursor-glow" id="glow" aria-hidden="true"></div>
+
+<header id="siteHeader">
+  <div class="container nav">
+    <a class="brand" href="index.html" aria-label="旧厂街首页">
+      <span class="brand-logo"><img src="logo.png" alt="旧厂街 Logo" width="42" height="42"></span>
+      <span class="brand-text">旧厂街<small>OLD-TOWN</small></span>
+    </a>
+
+    <button class="burger" id="burger" aria-label="展开导航菜单" aria-expanded="false" aria-controls="mainMenu">
+      <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <ul class="menu" id="mainMenu">
+      <li><a href="#home" class="active">首页</a></li>
+      <li><a href="#start">新手入门</a></li>
+      <li><a href="#systems">服务器特色</a></li>
+      <li><a href="#news">最新动态</a></li>
+      <li><a href="#about">关于我们</a></li>
+      <li class="sep" aria-hidden="true"></li>
+      <li><a href="wiki.html"><i class="fas fa-book-open" aria-hidden="true"></i> 帮助文档</a></li>
+      <li><a href="GOV.html">市政厅</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-logo">
+        <img src="logo2.gif" alt="旧厂街动态 Logo" width="158" height="158">
+      </div>
+      <h1>在 <span>旧厂街</span>，开始你的第二人生</h1>
+      <p class="lead">六年沉淀的 FiveM 硬核角色扮演社区。<b>完整警务与司法体系</b>、市政法规、医疗急救、动态经济与 9 大职业，等你写下自己的故事。</p>
+
+      <div class="cta">
+        <a class="btn btn-primary" href="fivem://connect/cfx.re/join/zyao65">
+          <i class="fas fa-play" aria-hidden="true"></i> 立即进入服务器
+        </a>
+        <a class="btn btn-ghost" href="wiki.html">
+          <i class="fas fa-book-open" aria-hidden="true"></i> 新手必读文档
+        </a>
+        <a class="btn btn-line" href="https://kook.vip/amzfEe" target="_blank" rel="noopener noreferrer">
+          <i class="fas fa-comments" aria-hidden="true"></i> 加入 KOOK 社区
+        </a>
+      </div>
+
+      <div class="facts">
+        <div class="fact"><b>2020</b><span>开服年份</span></div>
+        <div class="fact"><b>24 / 7</b><span>全天候运行</span></div>
+        <div class="fact"><b>9 类</b><span>可玩职业</span></div>
+        <div class="fact"><b>3 大厅</b><span>警务 · 医疗 · 市政</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 三步进服 -->
+  <section id="start">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">GET STARTED</span>
+        <h2>三步进入旧厂街</h2>
+        <p>第一次来？按顺序做完这三件事，五分钟就能上线。</p>
+      </div>
+
+      <div class="steps">
+        <article class="step reveal">
+          <h3><i class="fas fa-download" aria-hidden="true"></i> 安装 FiveM 客户端</h3>
+          <p>前往 FiveM 官网下载客户端，并准备好正版 GTA V。安装完成后登录你的 Rockstar 账号。</p>
+          <a class="mini" href="https://fivem.net/" target="_blank" rel="noopener noreferrer">
+            前往 FiveM 官网 <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>
+          </a>
+        </article>
+
+        <article class="step reveal">
+          <h3><i class="fas fa-box-open" aria-hidden="true"></i> 下载必备资源包</h3>
+          <p>订阅社区资源包，进服时会自动加载车辆、地图与语音资源，避免出现模型缺失或闪退。</p>
+          <a class="mini" href="GOV.html#files">
+            查看资源包下载 <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+        </article>
+
+        <article class="step reveal">
+          <h3><i class="fas fa-right-to-bracket" aria-hidden="true"></i> 一键连接服务器</h3>
+          <p>点击下方按钮会直接唤起 FiveM。首次进入需要创建角色，记得先读完服务器规则。</p>
+          <a class="mini" href="fivem://connect/cfx.re/join/zyao65">
+            连接 cfx.re/join/zyao65 <i class="fas fa-arrow-right" aria-hidden="true"></i>
+          </a>
+          <code class="code">fivem://connect/cfx.re/join/zyao65</code>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务器特色 -->
+  <section id="systems">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">SYSTEMS</span>
+        <h2>这座城市是完整运转的</h2>
+        <p>不是一张地图，而是一套有法律、有经济、有职业分工的社会系统。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <div class="card-ico"><i class="fas fa-shield-halved" aria-hidden="true"></i></div>
+          <h3>警务与司法体系</h3>
+          <p>警署局、警务部、边防警察三线协同，配套法庭与监狱流程。每一场正邪对决都有规则可依。</p>
+          <a class="go" href="Police.html">进入警察总部 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico"><i class="fas fa-truck-medical" aria-hidden="true"></i></div>
+          <h3>健康医疗厅</h3>
+          <p>急救、创伤处置、病历与处方系统。医生与急救员是城市里唯一能把人从死亡线拉回来的职业。</p>
+          <a class="go" href="ambulance.html">进入医疗厅 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico"><i class="fas fa-building-columns" aria-hidden="true"></i></div>
+          <h3>市政与法规</h3>
+          <p>一号文件、交通、执法、医疗、商业五套规则，全部以 PDF 原文公示，执法有据可查。</p>
+          <a class="go" href="GOV.html#rules">查阅市政法规 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico"><i class="fas fa-chart-line" aria-hidden="true"></i></div>
+          <h3>动态经济系统</h3>
+          <p>物价随供需浮动，房产、车辆、贸易市场相互咬合。赚钱的方式有很多，违法也是其中一种。</p>
+          <a class="go" href="wiki.html">了解经济与银行 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico"><i class="fas fa-briefcase" aria-hidden="true"></i></div>
+          <h3>九大职业路线</h3>
+          <p>警察、医护、汽修、公交、卡车、伐木、搬货、采橘、挖矿……从打工人到老板，随你选择。</p>
+          <a class="go" href="wiki.html">查看职业详解 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i></div>
+          <h3>自研系统与反作弊</h3>
+          <p>车牌、档案、通报等工具由团队自研，配合行为检测与物品复制防护，维护公平的游戏环境。</p>
+          <a class="go" href="logs.html">查看更新日志 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常用入口 -->
+  <section id="tools" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">TOOLKIT</span>
+        <h2>常用入口</h2>
+        <p>玩家最常用的三个页面，从这里直接进。</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card reveal">
+          <span class="tag">常用</span>
+          <div class="card-ico"><i class="fas fa-car-side" aria-hidden="true"></i></div>
+          <h3>车牌生成器</h3>
+          <p>按行政区与城市代号随机生成合规车牌，蓝牌与新能源牌均支持，再也不用自己编。</p>
+          <a class="go" href="chepai.html">立即生成 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico"><i class="fas fa-book-open" aria-hidden="true"></i></div>
+          <h3>帮助文档</h3>
+          <p>入服门槛、经济银行、房产车辆、九大职业与指令大全，20 多篇文档随时查。</p>
+          <a class="go" href="wiki.html">打开文档 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-ico"><i class="fas fa-terminal" aria-hidden="true"></i></div>
+          <h3>更新日志</h3>
+          <p>每个版本的新增内容、玩法调整与问题修复，全部留档可查。</p>
+          <a class="go" href="logs.html">查看动态 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新动态 -->
+  <section id="news">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">NEWS</span>
+        <h2>最新动态</h2>
+        <p>版本更新、招募计划与社区公告。</p>
+      </div>
+
+      <div class="feed">
+        <article class="post reveal">
+          <div class="date">2025 / 07 / 04</div>
+          <h3>夏季狂欢：年度最大规模更新</h3>
+          <p>新道路、新玩法、全新载具系统与贸易市场同步上线，经济系统完成一轮重构。本次更新持续迭代至 9 月。</p>
+          <a href="logs.html">阅读完整更新 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="post reveal">
+          <div class="date">2025 / 07 / 18</div>
+          <h3>警队招募计划开启</h3>
+          <p>警察部门启动新一轮警员招募。申请者需通过背景调查与训练考核，享受完整薪资与晋升体系。</p>
+          <a href="Police.html">查看招募详情 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+
+        <article class="post reveal">
+          <div class="date">2025 / 07 / 18</div>
+          <h3>医护招募计划开启</h3>
+          <p>健康医疗厅开放医疗部与应急部岗位。持证优先，新人可参加内部培训后上岗。</p>
+          <a href="ambulance.html">查看招募详情 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 招募条 -->
+  <section style="padding:0">
+    <div class="container">
+      <div class="recruit reveal">
+        <div>
+          <h3>这座城市还缺人手</h3>
+          <p>警署局、医疗厅长期招募。想要一份稳定的角色扮演工作，从这里开始。</p>
+        </div>
+        <div class="cta">
+          <a class="btn btn-primary" href="Police.html">申请加入警署局</a>
+          <a class="btn btn-ghost" href="ambulance.html">申请加入医疗厅</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于 -->
+  <section id="about">
+    <div class="container">
+      <div class="sec-head reveal">
+        <span class="kicker">ABOUT</span>
+        <h2>关于旧厂街</h2>
+      </div>
+
+      <div class="about">
+        <div class="reveal">
+          <p><b>旧厂街（Old-Town）成立于 2020 年</b>，是 FiveM 中文社区中运营时间较长、体系较完整的硬核角色扮演服务器之一。我们不只提供一张地图，而是一套模拟真实社会的运行规则。</p>
+          <p>在这里，执法者需要证据链，医生需要判断优先级，商人需要看懂供需，普通人也要为自己的选择负责。我们鼓励深度扮演，而不是把城市当成一个刷钱的地方。</p>
+          <p>服务器 24 小时运行，管理团队常驻 KOOK。遇到问题、想提交举报或申诉，都能找到人处理。</p>
+          <div class="cta" style="justify-content:flex-start;margin-top:26px;margin-bottom:0">
+            <a class="btn btn-line" href="GOV.html#rules">先读服务器规则</a>
+            <a class="btn btn-ghost" href="https://kook.vip/amzfEe" target="_blank" rel="noopener noreferrer">加入 KOOK</a>
+          </div>
+        </div>
+
+        <div class="stats reveal">
+          <div class="stat"><b>2020</b><span>建站至今持续运营</span></div>
+          <div class="stat"><b>9 类</b><span>合法与非合法职业</span></div>
+          <div class="stat"><b>7 份</b><span>公开的规则文件</span></div>
+          <div class="stat"><b>20+</b><span>篇帮助文档</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="f-grid">
+      <div>
+        <div class="f-logo"><img src="logo.png" alt="旧厂街 Logo" width="64" height="64"></div>
+        <p>硬核模拟，极致体验。<br>我们在旧厂街等你创造传奇。</p>
+      </div>
+
+      <div>
+        <h4>快速通道</h4>
+        <ul>
+          <li><a href="wiki.html"><i class="fas fa-book-open" aria-hidden="true"></i> 帮助文档</a></li>
+          <li><a href="GOV.html#rules"><i class="fas fa-gavel" aria-hidden="true"></i> 服务器规则</a></li>
+          <li><a href="logs.html"><i class="fas fa-terminal" aria-hidden="true"></i> 更新日志</a></li>
+          <li><a href="privacy.html"><i class="fas fa-shield-halved" aria-hidden="true"></i> 隐私与数据</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>三大厅</h4>
+        <ul>
+          <li><a href="Police.html"><i class="fas fa-shield-halved" aria-hidden="true"></i> 警察总部</a></li>
+          <li><a href="ambulance.html"><i class="fas fa-truck-medical" aria-hidden="true"></i> 健康医疗厅</a></li>
+          <li><a href="GOV.html"><i class="fas fa-building-columns" aria-hidden="true"></i> 市政厅</a></li>
+          <li><a href="chepai.html"><i class="fas fa-car-side" aria-hidden="true"></i> 车牌生成器</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>联系我们</h4>
+        <ul>
+          <li><a href="https://kook.vip/amzfEe" target="_blank" rel="noopener noreferrer"><i class="fas fa-comments" aria-hidden="true"></i> KOOK 社区</a></li>
+          <li><a href="https://v.douyin.com/qewzumiDaco/" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok" aria-hidden="true"></i> 抖音</a></li>
+          <li><a href="https://space.bilibili.com/2058616427" target="_blank" rel="noopener noreferrer"><i class="fab fa-bilibili" aria-hidden="true"></i> Bilibili</a></li>
+          <li><a href="https://qm.qq.com/q/9EFKFmmZOM" target="_blank" rel="noopener noreferrer"><i class="fas fa-user-group" aria-hidden="true"></i> QQ 群</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="copyright">
+      <p>版权所有 &copy; <span id="current-year">2026</span> Old-Town 旧厂街运营团队</p>
+      <p>本站由 <a href="https://qm.qq.com/q/mVQ9eh0jGU" target="_blank" rel="noopener noreferrer">梦回游戏社区</a> 提供技术服务 · <a href="privacy.html">隐私与数据说明</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // 移动端菜单
+  (function () {
+    var burger = document.getElementById('burger');
+    var menu = document.getElementById('mainMenu');
+    burger.addEventListener('click', function () {
+      var open = menu.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      burger.innerHTML = open ? '<i class="fas fa-xmark"></i>' : '<i class="fas fa-bars"></i>';
+    });
+    menu.addEventListener('click', function (e) {
+      if (e.target.closest('a') && window.innerWidth <= 860) {
+        menu.classList.remove('open');
+        burger.setAttribute('aria-expanded', 'false');
+        burger.innerHTML = '<i class="fas fa-bars"></i>';
+      }
+    });
+  })();
+
+  // 顶栏收缩
+  (function () {
+    var h = document.getElementById('siteHeader');
+    var onScroll = function () {
+      h.classList.toggle('shrink', window.scrollY > 40);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  })();
+
+  // 锚点高亮
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.menu a[href^="#"]'));
+    var secs = links.map(function (a) { return document.querySelector(a.getAttribute('href')); });
+    if (!('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        var i = secs.indexOf(en.target);
+        if (i < 0) return;
+        links.forEach(function (l) { l.classList.remove('active'); });
+        links[i].classList.add('active');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    secs.forEach(function (s) { if (s) io.observe(s); });
+  })();
+
+  // 滚动出现
+  (function () {
+    var items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      items.forEach(function (n) { n.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: .12 });
+    items.forEach(function (n) { io.observe(n); });
+  })();
+
+  // 鼠标跟随光晕 + 背景微视差
+  (function () {
+    var glow = document.getElementById('glow');
+    var root = document.documentElement;
+    var x = 0, y = 0, cx = 0, cy = 0, raf = null, started = false;
+
+    function loop() {
+      cx += (x - cx) * 0.14;      // 缓动，避免生硬跟手
+      cy += (y - cy) * 0.14;
+      glow.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+      var mx = (cx / window.innerWidth - 0.5) * -16;
+      var my = (cy / window.innerHeight - 0.5) * -16;
+      root.style.setProperty('--px', mx.toFixed(2) + 'px');
+      root.style.setProperty('--py', my.toFixed(2) + 'px');
+      raf = requestAnimationFrame(loop);
+    }
+
+    window.addEventListener('mousemove', function (e) {
+      x = e.clientX;
+      y = e.clientY;
+      if (!started) {
+        started = true;
+        cx = x; cy = y;
+        glow.classList.add('on');
+        loop();
+      }
+    }, { passive: true });
+
+    document.addEventListener('mouseleave', function () {
+      glow.classList.remove('on');
+    });
+    document.addEventListener('mouseenter', function () {
+      if (started) glow.classList.add('on');
+    });
+  })();
+
+  // 年份
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
