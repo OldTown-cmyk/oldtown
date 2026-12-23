@@ -9,7 +9,6 @@
   <img alt="license" src="https://img.shields.io/badge/license-all%20rights%20reserved-lightgrey">
 </p>
 
-- 🌐 Live site: **https://ot.xnlove.online**
 - 📚 Knowledge base: `/wiki.html`
 - 🧾 Internal maintenance notes (Chinese): [`README-维护说明.md`](./README-维护说明.md)
 
