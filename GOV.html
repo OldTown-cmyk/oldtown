@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>旧厂街市政厅 - 官方市政网站</title>
+<meta name="description" content="旧厂街市政厅：一号文件、交通规则、执法规则、医疗规则、商业规则与服务器规则全文公示，提供资源包下载。">
+<meta name="theme-color" content="#0b1114">
+<link rel="icon" href="images/cityhall.png" type="image/png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/branch.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* ===== 市政厅：政务蓝 ===== */
+  :root{
+    --dept:#5b5fff;
+    --dept-soft:rgba(91,95,255,.15);
+    --dept-line:rgba(91,95,255,.34);
+  }
+
+  /* ===== 首页首屏信息面板 ===== */
+  .gov-hero-panel{
+    border:1px solid var(--line-strong);border-radius:var(--radius-lg);
+    background:linear-gradient(160deg,var(--panel-2),rgba(12,18,22,.9));
+    box-shadow:0 26px 64px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);
+    overflow:hidden;
+  }
+  .gov-hp-head{
+    display:flex;align-items:center;gap:10px;padding:16px 20px;
+    border-bottom:1px solid var(--line);font-size:13px;font-weight:800;
+    letter-spacing:.1em;color:var(--text-2);text-transform:uppercase;
+  }
+  .gov-hp-head i{color:var(--dept)}
+  .gov-hp-list{display:grid;gap:2px;padding:8px}
+  .gov-hp-item{
+    display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;
+    transition:background .22s var(--ease);
+  }
+  .gov-hp-item:hover{background:rgba(255,255,255,.05)}
+  .gov-hp-item .gov-hp-ico{
+    width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
+    background:var(--dept-soft);color:var(--dept);font-size:15px;
+    box-shadow:inset 0 0 0 1px var(--dept-line);
+  }
+  .gov-hp-item .gov-hp-t{min-width:0;flex:1 1 auto}
+  .gov-hp-item b{display:block;font-size:14.5px;font-weight:700;color:#fff}
+  .gov-hp-item span{font-size:12.5px;color:var(--muted)}
+  .gov-hp-item .fa-arrow-right{font-size:12px;color:var(--dept);opacity:.7}
+
+  /* ===== 关于我们：职责清单 ===== */
+  .gov-duty{
+    display:grid;gap:10px;padding:22px;border-radius:var(--radius);
+    border:1px solid var(--line);background:var(--panel);
+  }
+  .gov-duty h3{font-size:14px;font-weight:800;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:4px}
+  .gov-duty li{
+    list-style:none;display:flex;gap:10px;align-items:flex-start;
+    font-size:14.5px;color:var(--text-2);padding:10px 0;border-bottom:1px dashed rgba(255,255,255,.07);
+  }
+  .gov-duty li:last-child{border-bottom:0}
+  .gov-duty li i{color:var(--dept);font-size:12px;margin-top:6px}
+
+  /* ===== 规则卡片 ===== */
+  .gov-rules{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(272px,1fr))}
+  .gov-rule{
+    position:relative;display:flex;flex-direction:column;gap:12px;
+    padding:26px 24px 22px;border-radius:var(--radius);
+    background:var(--panel);border:1px solid var(--line);
+    transition:transform .28s var(--ease),border-color .28s var(--ease),box-shadow .28s var(--ease),background .28s var(--ease);
+    overflow:hidden;
+  }
+  .gov-rule::after{
+    content:"";position:absolute;left:0;top:22px;bottom:22px;width:2px;border-radius:2px;
+    background:var(--dept);opacity:0;transition:opacity .28s var(--ease);
+  }
+  .gov-rule:hover{transform:translateY(-4px);border-color:var(--dept-line);background:var(--panel-2);box-shadow:0 18px 42px rgba(0,0,0,.46)}
+  .gov-rule:hover::after{opacity:1}
+  .gov-rule .br-ico{margin-bottom:2px}
+  .gov-rule h3{font-size:18px;font-weight:800;letter-spacing:-.005em}
+  .gov-rule p{font-size:14px;color:var(--muted);line-height:1.7;flex:1 1 auto}
+  .gov-rule .br-btn{align-self:flex-start;padding:10px 16px;font-size:13.5px;margin-top:4px}
+  .gov-rule .fa-up-right-and-down-left-from-center{font-size:11px}
+
+  /* ===== 下载卡片 ===== */
+  .gov-files{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .gov-file{
+    display:flex;gap:18px;align-items:center;
+    padding:24px;border-radius:var(--radius);
+    background:linear-gradient(150deg,rgba(28,37,44,.8),rgba(13,20,24,.86));
+    border:1px solid var(--line);
+    transition:border-color .28s var(--ease),transform .28s var(--ease);
+  }
+  .gov-file:hover{border-color:var(--dept-line);transform:translateY(-3px)}
+  .gov-file .gov-file-ico{
+    width:52px;height:52px;flex:0 0 auto;border-radius:15px;display:grid;place-items:center;
+    background:var(--dept-soft);color:var(--dept);font-size:21px;
+    box-shadow:inset 0 0 0 1px var(--dept-line);
+  }
+  .gov-file .gov-file-t{flex:1 1 auto;min-width:0}
+  .gov-file h3{font-size:16.5px;font-weight:800;margin-bottom:4px}
+  .gov-file p{font-size:13.5px;color:var(--muted);line-height:1.65}
+  .gov-file .br-btn{flex:0 0 auto;padding:10px 16px;font-size:13.5px}
+
+  /* ===== 页脚 ===== */
+  .gov-foot-grid{
+    display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px;
+    padding-bottom:26px;margin-bottom:22px;border-bottom:1px solid var(--line);text-align:left;
+  }
+  .gov-foot-brand{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+  .gov-foot-brand img{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-strong)}
+  .gov-foot-brand b{font-size:15px;display:block}
+  .gov-foot-brand span{font-size:11px;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+  .gov-foot-about{font-size:13.5px;color:var(--muted);line-height:1.8;max-width:34ch}
+  .gov-foot-col h4{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+  .gov-foot-col li{list-style:none;margin-bottom:9px}
+  .gov-foot-col a{font-size:14px;color:var(--text-2);display:inline-flex;align-items:center;gap:9px}
+  .gov-foot-col a i{width:14px;color:var(--dept);font-size:12px}
+  .gov-foot-col a:hover{color:#fff}
+  .gov-social{display:flex;gap:10px;margin-top:14px}
+  .gov-social a{
+    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    border:1px solid var(--line);color:var(--text-2);font-size:15px;
+    transition:.22s var(--ease);
+  }
+  .gov-social a:hover{color:#fff;border-color:var(--dept-line);background:var(--dept-soft)}
+
+  /* ===== PDF 预览 ===== */
+  .gov-pdf{
+    position:fixed;inset:0;z-index:1300;display:none;flex-direction:column;
+    background:rgba(4,7,9,.9);backdrop-filter:blur(10px);padding:clamp(10px,2.4vw,28px);
+  }
+  .gov-pdf.is-open{display:flex}
+  .gov-pdf-bar{
+    display:flex;align-items:center;gap:12px;flex:0 0 auto;
+    padding:0 4px 14px;
+  }
+  .gov-pdf-bar h3{font-size:16px;font-weight:800;flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .gov-pdf-bar .br-btn{padding:9px 14px;font-size:13px}
+  .gov-pdf-body{
+    flex:1 1 auto;min-height:0;border-radius:14px;overflow:hidden;
+    border:1px solid var(--line-strong);background:#1b1f26;
+    box-shadow:0 30px 80px rgba(0,0,0,.6);
+  }
+  .gov-pdf-body iframe{width:100%;height:100%;border:0;display:block}
+
+  /* ===== 响应式 ===== */
+  @media (max-width:960px){
+    .gov-foot-grid{grid-template-columns:1fr 1fr}
+    .gov-foot-brand-col{grid-column:1 / -1}
+  }
+  @media (max-width:720px){
+    .gov-file{flex-wrap:wrap;gap:14px}
+    .gov-file .br-btn{width:100%;justify-content:center}
+    .gov-foot-grid{grid-template-columns:1fr;gap:22px}
+    .gov-pdf-bar h3{font-size:14.5px}
+    .gov-pdf-bar .br-btn span{display:none}
+  }
+</style>
+</head>
+<body class="br">
+<div class="br-bg"></div>
+
+<!-- 顶栏 -->
+<header class="br-header">
+  <div class="br-wrap">
+    <a class="br-brand" href="./index.html" aria-label="返回旧厂街首页">
+      <span class="br-brand-logo"><img src="images/logo2.gif" alt="旧厂街 LOGO"></span>
+      <span class="br-brand-t">
+        <span class="br-brand-title">旧厂街市政厅</span>
+        <span class="br-brand-sub">Old-Town City Hall</span>
+      </span>
+    </a>
+    <nav class="br-nav" aria-label="页面导航">
+      <a href="#hero" class="active" data-target="hero"><i class="fas fa-house"></i> 首页</a>
+      <a href="#about" data-target="about"><i class="fas fa-circle-info"></i> 关于我们</a>
+      <a href="#rules" data-target="rules"><i class="fas fa-gavel"></i> 服务器规则</a>
+      <a href="#files" data-target="files"><i class="fas fa-download"></i> 文件下载</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 首屏 -->
+  <section class="br-hero" id="hero">
+    <div class="br-wrap br-hero-grid">
+      <div>
+        <span class="br-eyebrow">官方市政管理机构 · CITY HALL</span>
+        <h1 class="br-title">旧厂街<em>市政厅</em></h1>
+        <p class="br-lead">这里是 FiveM 角色扮演服务器「旧厂街」的官方市政网站。规则公示、必备资源下载、社区事务都在这里——先把文件装好，再把规则读完。</p>
+        <div class="br-cta">
+          <a href="#rules" class="br-btn br-btn-primary"><i class="fas fa-gavel"></i> 查看服务器规则</a>
+          <a href="#files" class="br-btn br-btn-ghost"><i class="fas fa-download"></i> 下载必要文件</a>
+        </div>
+      </div>
+
+      <aside class="gov-hero-panel">
+        <div class="gov-hp-head"><i class="fas fa-landmark"></i> 快速导航</div>
+        <div class="gov-hp-list">
+          <a class="gov-hp-item" href="#rules">
+            <span class="gov-hp-ico"><i class="fas fa-book-open"></i></span>
+            <span class="gov-hp-t"><b>7 份公开规则</b><span>一号文件 / 交通 / 执法 / 医疗 / 商业 / 房产 / 服务器</span></span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a class="gov-hp-item" href="#files">
+            <span class="gov-hp-ico"><i class="fas fa-file-archive"></i></span>
+            <span class="gov-hp-t"><b>必备资源包</b><span>进服前必须安装的资源文件</span></span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a class="gov-hp-item" href="Police.html">
+            <span class="gov-hp-ico"><i class="fas fa-shield-halved"></i></span>
+            <span class="gov-hp-t"><b>警察部门</b><span>警署局 / 警务部 / 边防警察招募</span></span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+          <a class="gov-hp-item" href="ambulance.html">
+            <span class="gov-hp-ico"><i class="fas fa-heart-pulse"></i></span>
+            <span class="gov-hp-t"><b>健康医疗厅</b><span>医疗部 / 应急部招募</span></span>
+            <i class="fas fa-arrow-right"></i>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+    <div class="br-wrap">
+      <div class="br-stats">
+        <div class="br-stat"><b>7</b><span>份公开规则</span></div>
+        <div class="br-stat"><b>2</b><span>项必备下载</span></div>
+        <div class="br-stat"><b>1</b><span>个官方管理机构</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 关于我们 -->
+  <section class="br-section" id="about">
+    <div class="br-wrap">
+      <div class="br-head">
+        <span class="br-head-kicker">About us</span>
+        <h2>关于我们</h2>
+        <p>市政厅负责制定规则、管理社区事务、组织活动，以及处理玩家之间的纠纷。</p>
+      </div>
+
+      <div class="br-split">
+        <div class="br-prose">
+          <p>旧厂街市政厅是 FiveM 角色扮演服务器「旧厂街」的官方管理机构。我们建立了一个基于现实生活的虚拟城市，让玩家可以体验各种职业和生活角色。从警察、医生到商人和普通市民，每个人都可以在这里找到自己的位置。</p>
+          <p>我们的服务器采用严格的角色扮演规则，确保所有玩家都能沉浸在一个真实、公平且有趣的游戏环境中。</p>
+          <p>旧厂街的背景设定在一个虚构的中国城市，融合了现代都市与传统文化元素。我们的开发团队不断更新游戏内容，添加新功能和场景，以提供丰富多样的游戏体验。</p>
+          <p>无论您是角色扮演的新手还是老玩家，旧厂街都欢迎您的加入。我们相信，通过共同努力，我们可以创造一个充满活力、尊重和乐趣的虚拟社区。</p>
+        </div>
+        <div class="gov-duty">
+          <h3>市政厅职责</h3>
+          <ul>
+            <li><i class="fas fa-check"></i><span>制定并公示服务器规则，统一执法与医疗标准</span></li>
+            <li><i class="fas fa-check"></i><span>审批公职竞选、企业经营与房屋买卖</span></li>
+            <li><i class="fas fa-check"></i><span>组织官方活动与城市更新</span></li>
+            <li><i class="fas fa-check"></i><span>受理举报申诉，处理玩家之间的纠纷</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 服务器规则 -->
+  <section class="br-section" id="rules">
+    <div class="br-wrap">
+      <div class="br-head">
+        <span class="br-head-kicker">Rules</span>
+        <h2>服务器规则</h2>
+        <p>请仔细阅读并遵守。点开卡片即可在线预览 PDF，无需下载。</p>
+      </div>
+
+      <div class="gov-rules">
+        <article class="gov-rule">
+          <span class="br-ico"><i class="fas fa-gavel"></i></span>
+          <h3>一号文件</h3>
+          <p>公职竞选、企业政策以及民生扶持</p>
+          <button class="br-btn br-btn-ghost pdf-btn" data-pdf="docs/rules/basic_rules.pdf" data-title="一号文件">查看 PDF <i class="fas fa-up-right-and-down-left-from-center"></i></button>
+        </article>
+        <article class="gov-rule">
+          <span class="br-ico"><i class="fas fa-car"></i></span>
+          <h3>交通规则</h3>
+          <p>驾驶行为和车辆使用规范</p>
+          <button class="br-btn br-btn-ghost pdf-btn" data-pdf="docs/rules/traffic_rules.pdf" data-title="交通规则">查看 PDF <i class="fas fa-up-right-and-down-left-from-center"></i></button>
+        </article>
+        <article class="gov-rule">
+          <span class="br-ico"><i class="fas fa-shield-halved"></i></span>
+          <h3>执法规则</h3>
+          <p>警察执法流程和权力范围</p>
+          <button class="br-btn br-btn-ghost pdf-btn" data-pdf="docs/rules/police_rules.pdf" data-title="执法规则">查看 PDF <i class="fas fa-up-right-and-down-left-from-center"></i></button>
+        </article>
+        <article class="gov-rule">
+          <span class="br-ico"><i class="fas fa-briefcase-medical"></i></span>
+          <h3>医疗规则</h3>
+          <p>医疗急救流程和医院规章</p>
+          <button class="br-btn br-btn-ghost pdf-btn" data-pdf="docs/rules/medical_rules.pdf" data-title="医疗规则">查看 PDF <i class="fas fa-up-right-and-down-left-from-center"></i></button>
+        </article>
+        <article class="gov-rule">
+          <span class="br-ico"><i class="fas fa-store"></i></span>
+          <h3>商业规则</h3>
+          <p>开店经营和商业活动规范</p>
+          <button class="br-btn br-btn-ghost pdf-btn" data-pdf="docs/rules/business_rules.pdf" data-title="商业规则">查看 PDF <i class="fas fa-up-right-and-down-left-from-center"></i></button>
+        </article>
+        <article class="gov-rule">
+          <span class="br-ico"><i class="fas fa-house"></i></span>
+          <h3>房产规则</h3>
+          <p>房屋买卖、租赁与装修管理规定</p>
+          <button class="br-btn br-btn-ghost pdf-btn" data-pdf="docs/rules/property_rules.pdf" data-title="房产规则">查看 PDF <i class="fas fa-up-right-and-down-left-from-center"></i></button>
+        </article>
+        <article class="gov-rule">
+          <span class="br-ico"><i class="fas fa-book"></i></span>
+          <h3>服务器规则</h3>
+          <p>服务器封禁以及罚款相关事项</p>
+          <button class="br-btn br-btn-ghost pdf-btn" data-pdf="docs/rules/server_rule.pdf" data-title="服务器规则">查看 PDF <i class="fas fa-up-right-and-down-left-from-center"></i></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 文件下载 -->
+  <section class="br-section" id="files">
+    <div class="br-wrap">
+      <div class="br-head">
+        <span class="br-head-kicker">Downloads</span>
+        <h2>文件下载</h2>
+        <p>进服前请先装好下面两项，缺一无法进入服务器。</p>
+      </div>
+
+      <div class="gov-files">
+        <article class="gov-file">
+          <span class="gov-file-ico"><i class="fas fa-file-archive"></i></span>
+          <div class="gov-file-t">
+            <h3>必备资源包</h3>
+            <p>加入服务器必须安装的资源文件</p>
+          </div>
+          <a href="https://www.123865.com/s/01zSVv-zDZud" target="_blank" rel="noopener" class="br-btn br-btn-primary"><i class="fas fa-download"></i> 立即下载</a>
+        </article>
+        <article class="gov-file">
+          <span class="gov-file-ico"><i class="fas fa-desktop"></i></span>
+          <div class="gov-file-t">
+            <h3>FiveM 平台</h3>
+            <p>进入服务器的必备平台，旧厂街运行在 FiveM 上</p>
+          </div>
+          <a href="https://fivem.net/" target="_blank" rel="noopener" class="br-btn br-btn-primary"><i class="fas fa-download"></i> 立即下载</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- 页脚 -->
+<footer class="br-foot">
+  <div class="br-wrap">
+    <div class="gov-foot-grid">
+      <div class="gov-foot-col gov-foot-brand-col">
+        <div class="gov-foot-brand">
+          <img src="images/cityhall.png" alt="旧厂街市政厅" loading="lazy">
+          <div><b>旧厂街市政厅</b><span>Old-Town City Hall</span></div>
+        </div>
+        <p class="gov-foot-about">FiveM 中文社区硬核角色扮演服务器「旧厂街」的官方市政管理机构，负责规则公示、社区事务与公共资源。</p>
+        <div class="gov-social">
+          <a href="https://space.bilibili.com/2058616427" target="_blank" rel="noopener" aria-label="Bilibili"><i class="fab fa-bilibili"></i></a>
+          <a href="https://v.douyin.com/qewzumiDaco/" target="_blank" rel="noopener" aria-label="抖音"><i class="fab fa-tiktok"></i></a>
+          <a href="https://qm.qq.com/q/IobxA8JK4W" target="_blank" rel="noopener" aria-label="QQ 群"><i class="fab fa-qq"></i></a>
+        </div>
+      </div>
+
+      <div class="gov-foot-col">
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#hero" data-target="hero"><i class="fas fa-house"></i> 首页</a></li>
+          <li><a href="#about" data-target="about"><i class="fas fa-circle-info"></i> 关于我们</a></li>
+          <li><a href="#rules" data-target="rules"><i class="fas fa-gavel"></i> 服务器规则</a></li>
+          <li><a href="#files" data-target="files"><i class="fas fa-download"></i> 文件下载</a></li>
+        </ul>
+      </div>
+
+      <div class="gov-foot-col">
+        <h4>相关链接</h4>
+        <ul>
+          <li><a href="https://fivem.net/" target="_blank" rel="noopener"><i class="fas fa-up-right-from-square"></i> FiveM 官网</a></li>
+          <li><a href="https://qm.qq.com/q/mVQ9eh0jGU" target="_blank" rel="noopener"><i class="fas fa-handshake"></i> 梦回游戏社区</a></li>
+          <li><a href="./wiki.html"><i class="fas fa-book"></i> 帮助文档</a></li>
+          <li><a href="./privacy.html"><i class="fas fa-user-shield"></i> 隐私与数据说明</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <p>版权所有 | &copy; <span id="current-year">2026</span> Old-Town 旧厂街运营团队</p>
+    <p>本站由 <a href="https://qm.qq.com/q/mVQ9eh0jGU" target="_blank" rel="noopener">梦回游戏社区</a> 提供技术服务</p>
+  </div>
+</footer>
+
+<!-- PDF 预览 -->
+<div class="gov-pdf" id="pdfViewer" role="dialog" aria-modal="true" aria-labelledby="pdfTitle">
+  <div class="gov-pdf-bar">
+    <h3 id="pdfTitle">文件预览</h3>
+    <a class="br-btn br-btn-ghost" id="pdfOpenNew" href="#" target="_blank" rel="noopener" title="在新标签打开"><i class="fas fa-up-right-from-square"></i> <span>新标签打开</span></a>
+    <button class="br-btn br-btn-primary" id="pdfClose" type="button"><i class="fas fa-xmark"></i> <span>关闭</span></button>
+  </div>
+  <div class="gov-pdf-body"><iframe id="pdfFrame" src="" title="PDF 预览"></iframe></div>
+</div>
+
+<script>
+(function () {
+  var headerH = function () {
+    var h = document.querySelector('.br-header');
+    return h ? h.getBoundingClientRect().height : 70;
+  };
+  var navLinks = document.querySelectorAll('.br-nav a[data-target]');
+
+  /* ---- 平滑滚动（含顶栏偏移） ---- */
+  function scrollToId(id) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    var top = el.getBoundingClientRect().top + window.pageYOffset - headerH() - 8;
+    window.scrollTo({ top: top < 0 ? 0 : top, behavior: 'smooth' });
+  }
+  document.querySelectorAll('a[data-target]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      scrollToId(this.getAttribute('data-target'));
+    });
+  });
+
+  /* ---- 滚动高亮当前章节 ---- */
+  var sections = ['hero', 'about', 'rules', 'files'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+  function syncActive() {
+    var pos = window.pageYOffset + headerH() + 90;
+    var current = 'hero';
+    sections.forEach(function (s) {
+      if (s.offsetTop <= pos) current = s.id;
+    });
+    navLinks.forEach(function (l) {
+      l.classList.toggle('active', l.getAttribute('data-target') === current);
+    });
+  }
+  window.addEventListener('scroll', syncActive, { passive: true });
+  window.addEventListener('resize', syncActive);
+  syncActive();
+
+  /* ---- PDF 预览 ---- */
+  var viewer = document.getElementById('pdfViewer');
+  var frame = document.getElementById('pdfFrame');
+  var titleEl = document.getElementById('pdfTitle');
+  var openNew = document.getElementById('pdfOpenNew');
+  var closeBtn = document.getElementById('pdfClose');
+  var bodyOverflow = '';
+
+  function openPdf(url, title) {
+    titleEl.textContent = title || '文件预览';
+    openNew.href = url;
+    frame.src = url;
+    viewer.classList.add('is-open');
+    bodyOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+  }
+  function closePdf() {
+    viewer.classList.remove('is-open');
+    document.documentElement.style.overflow = bodyOverflow;
+    setTimeout(function () { frame.src = ''; }, 260);
+  }
+
+  document.querySelectorAll('.pdf-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      openPdf(this.getAttribute('data-pdf'), this.getAttribute('data-title'));
+    });
+  });
+  closeBtn.addEventListener('click', closePdf);
+  viewer.addEventListener('click', function (e) { if (e.target === viewer) closePdf(); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && viewer.classList.contains('is-open')) closePdf();
+  });
+
+  /* ---- 年份 ---- */
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+})();
+</script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>

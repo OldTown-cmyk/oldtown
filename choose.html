@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>工具生成器 · 旧厂街</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="旧厂街工具站：选择警情通报生成器或街区时报排版工具。">
+<meta name="theme-color" content="#0b1114">
+<link rel="icon" href="./images/logo.png" type="image/png">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="assets/branch.css">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  /* 工具入口：沿用站点红 */
+  :root{
+    --dept:#ff4757;
+    --dept-soft:rgba(255,71,87,.14);
+    --dept-line:rgba(255,71,87,.34);
+  }
+  body.br{padding-top:0;min-height:100vh;display:flex;flex-direction:column}
+  main{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;width:100%}
+  .br-tool-hero{width:100%;padding-block:clamp(40px,8vh,90px) clamp(24px,4vh,44px)}
+  .br-tool-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:8px}
+  .br-tool-card{
+    position:relative;display:flex;flex-direction:column;gap:16px;
+    padding:34px 30px;border-radius:22px;cursor:pointer;overflow:hidden;
+    background:linear-gradient(165deg,rgba(28,37,44,.86),rgba(12,18,22,.9));
+    border:1px solid var(--line);
+    transition:transform .3s var(--ease),border-color .3s var(--ease),box-shadow .3s var(--ease);
+  }
+  .br-tool-card::before{
+    content:"";position:absolute;inset:-55% -30% auto auto;width:78%;aspect-ratio:1;
+    background:radial-gradient(circle,var(--dept-soft),transparent 68%);
+    opacity:0;transition:opacity .35s var(--ease);
+  }
+  .br-tool-card:hover{transform:translateY(-6px);border-color:var(--dept-line);box-shadow:0 26px 60px rgba(0,0,0,.55)}
+  .br-tool-card:hover::before{opacity:1}
+  .br-tool-card .br-ico{width:56px;height:56px;border-radius:17px;font-size:23px}
+  .br-tool-card h2{font-size:23px;font-weight:900;letter-spacing:-.01em;position:relative}
+  .br-tool-card p{font-size:15px;color:var(--muted);line-height:1.75;position:relative}
+  .br-tool-card .br-tool-go{position:relative;margin-top:auto;padding-top:6px}
+  .br-tool-foot{margin-top:clamp(32px,5vh,56px)}
+  @media (max-width:520px){
+    .br-tool-card{padding:26px 22px;border-radius:18px}
+    .br-tool-card h2{font-size:20px}
+  }
+</style>
+</head>
+<body class="br">
+<div class="br-bg"></div>
+
+<header class="br-header">
+  <div class="br-wrap">
+    <a class="br-brand" href="./index.html" aria-label="返回旧厂街首页">
+      <span class="br-brand-logo"><img src="images/logo2.gif" alt="旧厂街 LOGO"></span>
+      <span class="br-brand-t">
+        <span class="br-brand-title">旧厂街 · 工具站</span>
+        <span class="br-brand-sub">Old-Town Tools</span>
+      </span>
+    </a>
+    <nav class="br-nav" aria-label="页面导航">
+      <a href="./index.html"><i class="fas fa-house"></i> 官网首页</a>
+      <a href="./wiki.html"><i class="fas fa-book"></i> 帮助文档</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="br-tool-hero br-wrap">
+    <span class="br-eyebrow">工具入口 · TWO GENERATORS</span>
+    <h1 class="br-title" style="margin-bottom:12px">选择要使用的<em>生成器</em></h1>
+    <p class="br-lead" style="margin-bottom:0">两个面向街区运营的排版工具：一份正式的警情通报，一份街区时报。填好内容，导出图片即可直接发布。</p>
+
+    <div class="br-tool-grid">
+      <a class="br-tool-card" href="./Policetb.html">
+        <span class="br-ico"><i class="fas fa-shield-halved"></i></span>
+        <h2>警情通报生成器</h2>
+        <p>快速生成规范格式的警情通报文档，支持自定义内容与样式，提升工作效率。</p>
+        <span class="br-tool-go br-go">立即使用 <i class="fas fa-arrow-right"></i></span>
+      </a>
+      <a class="br-tool-card" href="./otrb.html">
+        <span class="br-ico"><i class="fas fa-newspaper"></i></span>
+        <h2>时报生成器</h2>
+        <p>一键生成专业的时报内容，支持多种版式与排版风格，满足不同场景需求。</p>
+        <span class="br-tool-go br-go">立即使用 <i class="fas fa-arrow-right"></i></span>
+      </a>
+    </div>
+  </div>
+</main>
+
+<footer class="br-foot br-tool-foot">
+  <div class="br-wrap">
+    <p>版权所有 | &copy; <span id="current-year">2026</span> Old-Town 旧厂街运营团队</p>
+    <p>本站由 <a href="https://qm.qq.com/q/mVQ9eh0jGU" target="_blank" rel="noopener">梦回游戏社区</a> 提供技术服务</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('current-year').textContent = new Date().getFullYear();
+</script>
+<script src="assets/site.js" defer></script>
+</body>
+</html>
