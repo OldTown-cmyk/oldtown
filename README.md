@@ -10,7 +10,6 @@
 </p>
 
 - 📚 Knowledge base: `/wiki.html`
-- 🧾 Internal maintenance notes (Chinese): [`README-维护说明.md`](./README-维护说明.md)
 
 ---
 
